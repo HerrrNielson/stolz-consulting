@@ -73,6 +73,16 @@ Es werden keine Zusatzpakete benötigt (nur Python 3).
   `[BITTE ERGÄNZEN]`-Platzhalter (gelb hinterlegt). `python build.py` meldet am Ende, wo noch welche offen sind.
   Alle Rechtstexte (alle Sprachen) sind **von einer Fachperson zu prüfen**.
 
+## Startseite: Ausgangslagen statt Karten
+
+Die Startseite beantwortet eine Frage: „Passt mein Anliegen hierher?“ Statt Icon-Karten und Zahlenband stehen deshalb
+die 15 konkreten Ausgangslagen („Wann das hilfreich ist“, `leistungen.fields[].when`) groß im Mittelpunkt, gruppiert nach
+Leistungsfeld. Jeder Satz verlinkt auf `leistungen#<id>` und öffnet dort das passende Akkordeon.
+Der Leitsatz („Wer das Ziel kennt …“) steht groß neben dem tatsächlichen beruflichen Weg (`profil.career`, nur Namen
+und vorhandene Zeitangaben). Die drei Kennzahlen stehen klein unter dem Hero. Der 3-Schritte-Ablauf steht nur noch auf der Leistungsseite.
+Es gibt keine neuen Texte: Alle Inhalte stammen aus bestehenden Schlüsseln in allen vier Sprachen. Farben, Schriften und Porträt bleiben unverändert.
+CSS: Abschnitt „7b Home“ am Ende von `assets/css/style.css`. Vorheriger Stand: Tag `vor-antialgorithm`.
+
 ## Weltkarte (Referenzseite)
 
 Auf `/referenzen/` (und `/en/references/`, `/fr/references/`, `/ru/references/`) zeigt eine Inline-SVG-Weltkarte, wo Auslandserfahrung besteht:

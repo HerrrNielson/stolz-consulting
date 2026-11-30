@@ -532,3 +532,58 @@ html:not([lang="ru"]) .site-footer__links a[lang="ru"] { font-family: Arial, "He
 .section--flush { padding-top: clamp(16px, 2vw, 24px); }
 .k--gap { margin-top: 24px; }
 .site-footer { padding-bottom: 64px; }   /* Platz für den schwebenden Orientierungs-Button */
+
+/* ---------- 7b Home: Ausgangslagen statt Karten ----------
+   Die Startseite beantwortet eine Frage: "Passt mein Anliegen hierher?"
+   Darum stehen die konkreten Ausgangslagen aus den Leistungsfeldern groß im Mittelpunkt,
+   der Leitsatz steht neben dem tatsächlichen beruflichen Weg. */
+.hero__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); align-items: end; row-gap: clamp(40px, 5vw, 72px); }
+.hero__title { font-size: clamp(2.5rem, 1.1rem + 5.4vw, 6.2rem); line-height: 1.0; letter-spacing: -.028em; max-width: 13.5ch; padding-right: .08em; }
+.hero__title em { text-decoration-thickness: 3px; }
+.hero__media { max-width: 300px; justify-self: end; }
+.hero__facts { grid-column: 1 / -1; border-top: 1px solid var(--line-strong); }
+.hero__facts li { padding-top: 18px; padding-bottom: 0; }
+.hero__facts .facts__num { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); }
+.hero__facts .facts__label { margin-top: 6px; font-size: .85rem; }
+
+.sit { border-top: 1px solid var(--line-strong); }
+.sit__group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 12px clamp(24px, 5vw, 72px); padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--line-strong); }
+.sit__field { align-self: start; padding-top: .55em; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--gold-text); text-wrap: balance; }
+.sit__field:hover { color: var(--ink); }
+.sit__list li + li { border-top: 1px solid var(--line); }
+.sit__line { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0; font-family: var(--font-serif); font-size: clamp(1.15rem, .95rem + .85vw, 1.6rem); line-height: 1.3; color: var(--ink); text-wrap: pretty; }
+.sit__list li:first-child .sit__line { padding-top: 0; }
+.sit__list li:last-child .sit__line { padding-bottom: 0; }
+.sit__line span { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.sit__line:hover span, .sit__line:focus-visible span { text-decoration-color: var(--gold); }
+.sit__line svg { flex: none; width: 20px; height: 20px; color: var(--gold); transform: translateY(.15em); transition: transform .25s var(--ease), color .2s; }
+.sit__line:hover svg { color: var(--gold-text); transform: translate(4px, .15em); }
+
+.way__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 112px); align-items: start; }
+.way__quote { position: sticky; top: calc(var(--header-h) + 32px); font-family: var(--font-serif); font-style: italic; font-size: clamp(2rem, 1rem + 3.8vw, 4.6rem); line-height: 1.04; letter-spacing: -.02em; color: var(--gold-text); text-wrap: balance; }
+.path { position: relative; margin: 8px 0 clamp(32px, 4vw, 48px); padding-left: 30px; }
+.path::before { content: ""; position: absolute; left: 5px; top: .7em; bottom: .7em; width: 1px; background: var(--gold); }
+.path__stop { position: relative; padding: 10px 0; }
+.path__stop::before { content: ""; position: absolute; left: -30px; top: calc(10px + .55em); width: 11px; height: 11px; border: 1px solid var(--gold); border-radius: 50%; background: var(--paper); }
+.path__stop--now::before { background: var(--gold); }
+.path__name { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.3; color: var(--ink); }
+.path__time { display: block; margin-top: 2px; font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: var(--gold-text); white-space: nowrap; }
+.way__prose { color: var(--muted); max-width: 56ch; }
+.way .link-arrow { margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__media { justify-self: start; max-width: 260px; }
+  .sit__group { grid-template-columns: minmax(0, 1fr); }
+  .sit__field { padding-top: 0; }
+  .way__grid { grid-template-columns: minmax(0, 1fr); }
+  .way__quote { position: static; }
+}
+@media (max-width: 640px) {
+  .hero__facts li, .hero__facts li:first-child { padding: 14px 0; }
+  .hero__facts li:first-child { border-top: 0; }
+  .hero__media { max-width: 220px; }
+}
+@media (max-width: 380px) {
+  .hero__title { font-size: 2.2rem; }
+}

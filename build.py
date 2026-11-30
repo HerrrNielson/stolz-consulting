@@ -300,14 +300,23 @@ def page_home(lang):
     def stat_value(v):
         return str(n_refs) if v == "{refs}" else str(len(fields)) if v == "{svc}" else v
 
+    pf = D["profil"]
     stats = "".join(
-        f'<li class="reveal"><span class="facts__num">{stat_value(v)}</span><span class="facts__label">{esc(label)}</span></li>'
+        f'<li><span class="facts__num">{stat_value(v)}</span><span class="facts__label">{esc(label)}</span></li>'
         for v, _f, label in t["stats"])
-    svc = "".join(
-        f'<li class="reveal"><a class="svc-card card" href="{L("leistungen")}#{f["id"]}">{icon_box(SERVICE_ICONS[f["id"]])}'
-        f'<span class="svc-card__t">{esc(f["title"])}</span><span class="svc-card__d">{esc(f["teaser"])}</span>'
-        f'<span class="svc-card__go">{ARROW}</span></a></li>'
+    # Startseite: die konkreten Ausgangslagen ("Wann das hilfreich ist") sind das Hauptobjekt.
+    groups = "".join(
+        f'<li class="sit__group reveal" id="lage-{f["id"]}">'
+        f'<a class="sit__field" href="{L("leistungen")}#{f["id"]}">{esc(f["title"])}</a>'
+        f'<ul class="sit__list">'
+        + "".join(f'<li><a class="sit__line" href="{L("leistungen")}#{f["id"]}"><span>{esc(w)}</span>{ARROW}</a></li>' for w in f["when"])
+        + '</ul></li>'
         for f in fields)
+    path = "".join(
+        f'<li class="path__stop{" path__stop--now" if now else ""}"><span class="path__name">{esc(name)}</span>'
+        + (f'<span class="path__time">{esc(when)}</span>' if when else "")
+        + '</li>'
+        for name, _d, when, now in pf["career"])
     prose = "".join(f"<p>{esc(x)}</p>" for x in t["pr_p"])
     ref_lead = esc(t["ref_lead"].replace("{n}", str(n_refs)))
     return f"""
@@ -315,11 +324,11 @@ def page_home(lang):
       <div class="container hero__grid">
         <div class="hero__copy" data-stagger>
           <p class="eyebrow reveal">{esc(t['eyebrow'])}</p>
-          <h1 class="h1 reveal">{em(t['h1'])}</h1>
+          <h1 class="h1 hero__title reveal">{em(t['h1'])}</h1>
           <p class="hero__sub reveal">{esc(t['intro'])}</p>
           <div class="hero__actions reveal">
             <a class="btn btn--primary" href="{L('kontakt')}"><span>{esc(t['btn_primary'])}</span>{ARROW}</a>
-            <a class="btn btn--outline" href="{L('leistungen')}"><span>{esc(t['svc_all'])}</span></a>
+            <a class="btn btn--outline" href="{L('profil')}"><span>{esc(t['btn_secondary'])}</span></a>
           </div>
         </div>
         <div class="hero__media"><div class="frame">
@@ -328,57 +337,36 @@ def page_home(lang):
             <img src="{a('img/portrait.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" fetchpriority="high" decoding="async">
           </picture>
         </div></div>
+        <ul class="facts__list hero__facts" aria-label="{esc(t['stats_label'])}">{stats}</ul>
       </div>
     </section>
 
-    <section class="facts" aria-label="{esc(t['stats_label'])}">
-      <div class="container">
-        <ul class="facts__list" data-stagger>{stats}</ul>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section situations">
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
-            <p class="eyebrow">{esc(t['svc_eyebrow'])}</p>
-            <h2 class="h2">{em(t['svc_h2'])}</h2>
+            <p class="eyebrow">{esc(lt['when_k'])}</p>
+            <h2 class="h2">{em(lt['fields_h2'])}</h2>
           </div>
           <a class="link-arrow" href="{L('leistungen')}"><span>{esc(t['svc_all'])}</span>{ARROW}</a>
         </div>
-        <ul class="svc-cards" data-stagger>{svc}</ul>
+        <ul class="sit">{groups}</ul>
       </div>
     </section>
 
-    <section class="section section--paper2">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">{esc(lt['process_eyebrow'])}</p>
-          <h2 class="h2">{em(lt['process_h2'])}</h2>
-        </div>
-        <ol class="steps" data-stagger>{steps_html(lt['steps'])}</ol>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container shortprofile">
-        <div class="shortprofile__media reveal"><div class="frame">
-          <picture>
-            <source type="image/webp" srcset="{a('img/portrait.webp')}">
-            <img src="{a('img/portrait.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" loading="lazy" decoding="async">
-          </picture>
-        </div></div>
-        <div data-stagger>
-          <p class="eyebrow reveal">{esc(t['pr_eyebrow'])}</p>
-          <h2 class="h2 reveal">{esc(t['pr_h2'])}</h2>
-          <div class="prose reveal">{prose}</div>
-          <p class="quote reveal">{esc(t['quote'])}</p>
+    <section class="section section--paper2 way">
+      <div class="container way__grid">
+        <p class="way__quote reveal">{esc(t['quote'])}</p>
+        <div class="way__body" data-stagger>
+          <p class="eyebrow reveal">{esc(pf['h_career'])}</p>
+          <ol class="path reveal">{path}</ol>
+          <div class="prose way__prose reveal">{prose}</div>
           <a class="link-arrow reveal" href="{L('profil')}"><span>{esc(t['ap_link'])}</span>{ARROW}</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--paper2 section--refs">
+    <section class="section section--refs">
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
