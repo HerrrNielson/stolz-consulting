@@ -78,3 +78,18 @@
   from { opacity: .55; transform: scale(1); }
   to   { opacity: 0;   transform: scale(2.8); }
 }
+
+/* Neues Layout: Land in Beige, Länder mit Erfahrung in Dunkelbraun, Marker in Gold */
+.wmap__land { fill: #e4d9c6; }
+.wmap__c { fill: var(--ridge); fill-opacity: .82; stroke: var(--fog); }
+.wmap__c--region { fill-opacity: .45; }
+.wmap__arc { stroke: var(--ridge); opacity: .7; }
+.wmap__mask { stroke: #fff; }
+.wmap__dot { fill: var(--sun); stroke: var(--ridge); }
+.wmap__ring { stroke: var(--ridge); }
+.wmap__pin--home .wmap__ring { fill: var(--sun); }
+.wmap__pulse { stroke: var(--sun-text); }
+.wmap__pin:hover .wmap__dot, .wmap__pin.is-active .wmap__dot { fill: var(--fog); }
+.wmap__tip { border-radius: var(--radius); color: var(--fog); }
+.wmap__sym { background: var(--sun); box-shadow: 0 0 0 2px var(--fog), 0 0 0 3px var(--ridge); }
+.wmap__sym--home { border-color: var(--sun); background: var(--sun); box-shadow: 0 0 0 2px var(--ridge); }

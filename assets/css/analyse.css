@@ -6,7 +6,7 @@
   --lift: 0px; --mx: 0px; --my: 0px;
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px;
-  font: 500 .875rem/1.2 var(--font); letter-spacing: .02em; text-decoration: none; border-radius: 999px; border: 1.5px solid #b08645;
+  font: 500 .875rem/1.2 var(--font); letter-spacing: .02em; text-decoration: none; border-radius: 999px; border: 2px solid var(--sun);
   transform: translateY(var(--lift));
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }

@@ -73,15 +73,23 @@ Es werden keine Zusatzpakete benötigt (nur Python 3).
   `[BITTE ERGÄNZEN]`-Platzhalter (gelb hinterlegt). `python build.py` meldet am Ende, wo noch welche offen sind.
   Alle Rechtstexte (alle Sprachen) sind **von einer Fachperson zu prüfen**.
 
-## Startseite: Ausgangslagen statt Karten
+## Neues Layout (Branch `redesign/antialgorithm`, vorher: Tag `vor-antialgorithm`)
 
-Die Startseite beantwortet eine Frage: „Passt mein Anliegen hierher?“ Statt Icon-Karten und Zahlenband stehen deshalb
-die 15 konkreten Ausgangslagen („Wann das hilfreich ist“, `leistungen.fields[].when`) groß im Mittelpunkt, gruppiert nach
-Leistungsfeld. Jeder Satz verlinkt auf `leistungen#<id>` und öffnet dort das passende Akkordeon.
-Der Leitsatz („Wer das Ziel kennt …“) steht groß neben dem tatsächlichen beruflichen Weg (`profil.career`, nur Namen
-und vorhandene Zeitangaben). Die drei Kennzahlen stehen klein unter dem Hero. Der 3-Schritte-Ablauf steht nur noch auf der Leistungsseite.
-Es gibt keine neuen Texte: Alle Inhalte stammen aus bestehenden Schlüsseln in allen vier Sprachen. Farben, Schriften und Porträt bleiben unverändert.
-CSS: Abschnitt „7b Home“ am Ende von `assets/css/style.css`. Vorheriger Stand: Tag `vor-antialgorithm`.
+Gilt vor den Angaben unter „Design und Technik“; die Markenfarben bleiben, Form und Typografie sind neu.
+
+- **Startseite:** Sie beantwortet eine Frage: „Passt mein Anliegen hierher?“ Statt Icon-Karten stehen die 15 konkreten
+  Ausgangslagen (`leistungen.fields[].when`) groß im Mittelpunkt, gruppiert nach Leistungsfeld. Im Ruhezustand sind sie gedämpft,
+  bei Hover/Fokus werden sie weiß hinterlegt mit Goldmarke. Jeder Satz verlinkt auf `leistungen#<id>` und öffnet dort das Akkordeon.
+  Der Leitsatz steht groß (Source Serif kursiv) neben der Laufbahn (`profil.career`): frühere Stationen gedämpft, die heutigen in
+  voller Farbe mit Gold-Jahr. Die Kennzahlen stehen klein im Hero. Der 3-Schritte-Ablauf steht nur noch auf der Leistungsseite.
+- **Farben:** Beige `#f5f1ea` (Grund), Weiß (Formulare, offene Akkordeons, Karten), warmes Dunkelbraun `#2a2118` (Text und dunkle
+  Bänder: Startseiten-Hero, Kopf der Unterseiten, CTA, Footer), Gold `#c9a063` (Buttons, Marker, Hervorhebung), Gold als Text `#7a5727`.
+  Die Variablen heißen `--fog`, `--clear`, `--ridge`, `--sun` (Namen aus einem ersten Farbentwurf); die alten Namen sind Aliase darauf.
+- **Typografie:** Überschriften Inter fett mit enger Laufweite, Hervorhebung `*Wort*` als Gold-Markierung (auf Dunkel als Goldtext).
+  Source Serif 4 nur noch für den Leitsatz und Kundenstimmen; vorgeladen wird nur Inter.
+- **Form:** kantig (Radius 2–3 px), rechteckige Buttons ohne Glanz/Magnet, CTA linksbündig mit Button rechts.
+- **CSS:** Abschnitt 12 am Ende von `assets/css/style.css` überschreibt die älteren Komponenten; Karte am Ende von `map.css`.
+- Keine neuen Texte: alle Inhalte stammen aus bestehenden Schlüsseln in allen vier Sprachen.
 
 ## Weltkarte (Referenzseite)
 

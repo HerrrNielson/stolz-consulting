@@ -330,6 +330,7 @@ def page_home(lang):
             <a class="btn btn--primary" href="{L('kontakt')}"><span>{esc(t['btn_primary'])}</span>{ARROW}</a>
             <a class="btn btn--outline" href="{L('profil')}"><span>{esc(t['btn_secondary'])}</span></a>
           </div>
+          <ul class="facts__list hero__facts reveal" aria-label="{esc(t['stats_label'])}">{stats}</ul>
         </div>
         <div class="hero__media"><div class="frame">
           <picture>
@@ -337,7 +338,6 @@ def page_home(lang):
             <img src="{a('img/portrait.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" fetchpriority="high" decoding="async">
           </picture>
         </div></div>
-        <ul class="facts__list hero__facts" aria-label="{esc(t['stats_label'])}">{stats}</ul>
       </div>
     </section>
 
@@ -796,9 +796,9 @@ def switcher(key, lang):
 
 
 def font_preloads(key, lang):
-    names = ["inter-normal-latin", "source-serif-4-normal-latin"]
+    names = ["inter-normal-latin"]
     if lang == "ru":
-        names = ["inter-normal-cyrillic", "source-serif-4-normal-cyrillic"]
+        names = ["inter-normal-cyrillic"]
     return "\n  ".join(
         f'<link rel="preload" href="{asset(key, lang, "fonts/" + n + ".woff2")}" as="font" type="font/woff2" crossorigin>'
         for n in names)
@@ -873,7 +873,7 @@ def layout(key, lang, body):
   <meta name="twitter:title" content="{t_}">
   <meta name="twitter:description" content="{d_}">
   <meta name="twitter:image" content="{DOMAIN}/assets/img/og-image.jpg">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f5f1ea">
   <link rel="icon" type="image/svg+xml" href="{a('img/favicon.svg')}">
   <link rel="apple-touch-icon" href="{a('img/apple-touch-icon.png')}">
   <link rel="manifest" href="{asset(key, lang, '')[:-len('assets/')]}site.webmanifest">
@@ -980,7 +980,7 @@ def write_404():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 – Stolz Consulting</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f5f1ea">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   {pre}
   <link rel="stylesheet" href="/assets/css/fonts.css">
