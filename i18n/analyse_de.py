@@ -2,9 +2,10 @@
 """Texte des Orientierungs-Checks (Popup, assets/js/analyse.js) – Deutsch.
 
 build.py bettet diese Daten als JSON in jede Seite ein; im JS stehen keine Texte.
-topics[].opts: (id, Beschriftung) – ids plan/act/second/first/info steuern die Rückmeldung (fb_kind)
+Genau ein Thema: Frage/Antworten aus topics[]; ab zwei Themen aus multi (neutral formulieren).
+opts: (id, Beschriftung) – ids plan/act/second/first/info/prio steuern die Rückmeldung (fb_kind)
 und werden von contact.php in eine Klartext-Zeile für die Mail übersetzt (Whitelist).
-Platzhalter: {n}/{m} Schritt, {topics} Auswahl, {a}…{/a} Link, {email} Adresse.
+Platzhalter: {n}/{m} Schritt ({n} in fb_intro_multi = Anzahl), {topic} Thema, {a}…{/a} Link, {email} Adresse.
 """
 
 
@@ -25,31 +26,36 @@ ANALYSE = dict(
         _t("finanzierung", "Finanzierung", "Wie konkret ist Ihr Finanzierungsvorhaben?",
            "Ich plane noch und sondiere Möglichkeiten", "Es steht eine konkrete Entscheidung an", "Ich möchte ein bestehendes Angebot oder Konzept gegenprüfen",
            "Bei Finanzierungsfragen zählt, dass die Lösung zur Situation und zur Planung Ihres Unternehmens passt."),
-        _t("international", "Wachstum und Internationalisierung", "Wie weit ist der Schritt ins Ausland oder in neue Märkte?",
+        _t("international", "Wachstum und Internationalisierung", "Wie weit sind Sie beim Schritt ins Ausland oder in neue Märkte?",
            "Ich überlege noch, ob und wie", "Es gibt konkrete Pläne oder Handlungsbedarf", "Ich suche eine zweite Meinung zu bestehenden Plänen",
            "Bei Wachstum und Internationalisierung lässt sich gut klären, welche organisatorischen und wirtschaftlichen Fragen als Erstes anstehen."),
         _t("erp", "ERP und IT-Prozesse (z. B. SAP)", "Wo stehen Sie bei Ihrer ERP- oder IT-Lösung?",
            "Ich plane eine Einführung oder Änderung noch", "Es gibt konkreten Handlungsbedarf im laufenden Betrieb", "Ich suche eine zweite Meinung zu einer Lösung oder einem Angebot",
            "Bei ERP und IT-Prozessen geht es darum, betriebswirtschaftliche Anforderungen und praxistaugliche Lösungen zusammenzubringen."),
-        _t("training", "Schulung und Training", "Was haben Sie vor?",
-           "Ich plane noch und sammle Ideen", "Es gibt einen konkreten Bedarf oder Termin", "Ich suche eine Einschätzung zu Inhalt und Format",
-           "Bei Schulung und Training lässt sich im Gespräch klären, welche Inhalte und welches Format für Ihr Team sinnvoll sind."),
+        dict(id="training", label="Schulung und Training", q="Wie weit ist Ihr Schulungsvorhaben?",
+             opts=[("plan", "Ich plane noch und sammle Ideen"), ("act", "Es gibt einen konkreten Bedarf oder Termin"), ("first", "Ich suche eine Einschätzung zu Inhalt und Format")],
+             sentence="Bei Schulung und Training lässt sich im Gespräch klären, welche Inhalte und welches Format für Ihr Team sinnvoll sind."),
         dict(id="unklar", label="Noch unklar", q="Was würde Ihnen jetzt am meisten helfen?",
              opts=[("first", "Eine erste Einordnung meiner Situation"), ("second", "Eine zweite Meinung"), ("info", "Ich möchte mich zunächst informieren")],
              sentence="Wenn noch unklar ist, welches Thema für Sie im Vordergrund steht, ist das ein guter Ausgangspunkt für ein Gespräch – die Fragen lassen sich gemeinsam sortieren."),
     ],
+    multi=dict(q="Wo stehen Sie bei diesen Themen derzeit?",
+               opts=[("plan", "Ich plane noch und sondiere Möglichkeiten"), ("act", "Bei mindestens einem Thema gibt es konkreten Handlungsbedarf"),
+                     ("second", "Ich suche eine zweite Meinung zu bestehenden Überlegungen oder Lösungen"), ("prio", "Ich möchte zuerst klären, was Vorrang hat")]),
     size_q="Wie groß ist Ihr Unternehmen?", size_opt="(optional)",
     sizes=[("micro", "Kleinst|unternehmen"), ("sme", "KMU bis 50 Mitarbeitende"), ("large", "Größeres Unternehmen")],
-    s3_q="Eine erste Einordnung", fb_intro="Ihre Auswahl – {topics} – lässt sich in einem Gespräch gut einordnen.",
+    s3_q="Eine erste Einordnung", fb_intro="Ihr Thema – {topic} – lässt sich in einem Gespräch gut einordnen.",
+    fb_intro_multi="Sie haben {n} Themen gewählt. In einem Gespräch lassen sie sich gemeinsam einordnen.",
     fb_kind=dict(
         plan="Wenn Sie noch in der Planung sind, ist ein früher Austausch oft hilfreich: Fragen lassen sich sortieren, bevor Entscheidungen anstehen.",
         act="Bei konkretem Handlungsbedarf geht es im Gespräch zunächst darum, die Lage zu klären und mögliche nächste Schritte zu ordnen.",
         second="Eine zweite Meinung kann helfen, bestehende Überlegungen oder Angebote einzuordnen – sachlich und ohne Vorfestlegung.",
         first="Eine erste Einordnung ist ein guter Anfang, ohne dass Sie sich schon festlegen müssen.",
-        info="Sie können sich zunächst informieren – auch dafür ist ein Gespräch geeignet, ganz ohne Verpflichtung."),
+        info="Sie können sich zunächst informieren – auch dafür ist ein Gespräch geeignet, ganz ohne Verpflichtung.",
+        prio="Bei mehreren Themen kann es im Gespräch zunächst darum gehen, sie zu ordnen und eine sinnvolle Reihenfolge zu überlegen."),
     fb_close="Ein Orientierungsgespräch ist unverbindlich. Gemeinsam klären wir, ob und wie ich Sie sinnvoll unterstützen kann.",
     fb_note="Ihre Angaben werden erst übermittelt, wenn Sie im nächsten Schritt absenden.",
-    cta="Orientierungsgespräch anfragen", direct="Lieber direkt schreiben", **{"and": " und "},
+    cta="Orientierungsgespräch anfragen", direct="Lieber direkt schreiben",
     s4_q="Wie darf ich Sie erreichen?", s4_lead="Ich melde mich persönlich bei Ihnen, um einen Termin für das Orientierungsgespräch abzustimmen.",
     summary_label="Ihre Angaben", req_note="Felder mit * sind Pflichtfelder.", opt="(optional)",
     name="Name", email="E-Mail-Adresse", phone="Telefon", msg="Nachricht",

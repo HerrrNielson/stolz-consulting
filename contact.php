@@ -55,6 +55,7 @@ const ANALYSE_PHASES = [
     'second' => 'Sucht eine zweite Meinung',
     'first'  => 'Wünscht eine erste Einordnung',
     'info'   => 'Möchte sich zunächst informieren',
+    'prio'   => 'Möchte zuerst klären, was Vorrang hat',
 ];
 const ANALYSE_SIZES = [
     'micro' => 'Kleinstunternehmen',
@@ -121,6 +122,9 @@ if ($analyse) {
     }
     $phase = ANALYSE_PHASES[field('analyse_phase', 20)] ?? '-';
     $size  = ANALYSE_SIZES[field('analyse_size', 20)] ?? '-';
+    if (count($topics) > 1 && field('analyse_phase', 20) === 'act') {
+        $phase .= ' (bei mindestens einem Thema)';
+    }
     $subject = 'Orientierungsgespräch (Orientierungs-Check)';
 }
 

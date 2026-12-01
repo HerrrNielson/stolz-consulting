@@ -125,6 +125,10 @@ Folgefrage zum Thema + optional Unternehmensgröße → kurze, allgemeine Rückm
 Telefon/Nachricht, Datenschutz-Checkbox) → Erfolgs- bzw. Fehleransicht. Ziel ist ein *unverbindliches Orientierungsgespräch*
 (kein „gratis“, kein Countdown, keine Knappheit).
 
+- **Folgefrage:** bei genau einem Thema die Frage aus `topics[]`, ab zwei Themen die übergreifende aus `multi` (mit
+  `fb_intro_multi`); „Noch unklar“ hat eigene Frage und Rückmeldung. Ändert sich die Themenauswahl, wird die
+  frühere Antwort verworfen. Antwort-IDs (`plan/act/second/first/info/prio`) müssen in `fb_kind` und in
+  `ANALYSE_PHASES` (`contact.php`) vorkommen.
 - **Dateien:** `assets/js/analyse.js`, `assets/css/analyse.css`, Texte in `i18n/analyse_<de|en|fr>.py`
   (von `build.py` als JSON `#analyse-data` je Seite eingebettet – im JS stehen keine Texte), `analyse_block()` in `build.py`,
   Handler `contact.php` (`source=analyse`).

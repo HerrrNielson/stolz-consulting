@@ -55,24 +55,24 @@
   function attr(n, o) { for (var k in o) n.setAttribute(k, o[k]); return n; }
   function fill(str, map) { return str.replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; }); }
   function topicById(id) { return T.topics.filter(function (x) { return x.id === id; })[0]; }
-  function joinList(arr) {
-    return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + T["and"] + arr[arr.length - 1];
-  }
 
   /* ---------- Zustand ---------- */
   var state, dlg, root, headTitleId = "analyse-title", lastFocus = null, isOpen = false, closeTimer = null;
   var inerted = [], built = false, bodyEl, stepText, bar, xBtn;
   function resetState() {
-    state = { step: 1, topics: [], phase: "", size: "", contact: { name: "", email: "", phone: "", message: "", consent: false },
+    state = { step: 1, topics: [], phase: "", phaseFor: "", size: "", contact: { name: "", email: "", phone: "", message: "", consent: false },
               view: "form", status: "" };
   }
   resetState();
 
-  /* Folgefrage richtet sich nach dem ersten gewählten Thema (konkrete Themen vor „Noch unklar“) */
-  function leadTopic() {
-    var order = T.topics.map(function (x) { return x.id; });
-    var chosen = order.filter(function (id) { return state.topics.indexOf(id) > -1; });
-    return topicById(chosen[0]);
+  /* Gewählte Themen immer in der Reihenfolge der Liste (nicht in Klick-Reihenfolge) */
+  function chosenTopics() {
+    return T.topics.filter(function (x) { return state.topics.indexOf(x.id) > -1; });
+  }
+  /* Folgefrage: bei genau einem Thema die themenspezifische, ab zwei Themen die übergreifende */
+  function followUp() {
+    var chosen = chosenTopics();
+    return chosen.length > 1 ? T.multi : chosen[0];
   }
 
   /* ---------- Aufbau des Dialogs (einmalig) ---------- */
@@ -285,8 +285,10 @@
 
   /* Schritt 2: Folgefrage zum Thema + optional Unternehmensgröße */
   function renderFollow(content, actions) {
-    var lead = leadTopic();
-    if (state.phase && !lead.opts.some(function (o) { return o[0] === state.phase; })) state.phase = "";
+    var lead = followUp();
+    /* Andere Themenauswahl = andere Frage: frühere Antwort nicht übernehmen */
+    var key = chosenTopics().map(function (x) { return x.id; }).join(",");
+    if (state.phaseFor !== key) { state.phase = ""; state.phaseFor = key; }
     var fs = el("fieldset", "analyse__set");
     var lg = el("legend", "analyse__legend");
     var h = el("span", "analyse__q", lead.q); h.setAttribute("tabindex", "-1"); h.setAttribute("data-focus", "");
@@ -321,11 +323,16 @@
   /* Schritt 3: kurze, allgemeine Rückmeldung (keine Zahlen, keine Erfolgsversprechen) */
   function renderFeedback(content, actions) {
     heading(T.s3_q, content);
-    var labels = state.topics.map(function (id) { return topicById(id).label; });
-    content.appendChild(el("p", "analyse__fb-lead", fill(T.fb_intro, { topics: joinList(labels) })));
-    var ul = el("ul", "analyse__fb-list");
-    state.topics.forEach(function (id) { ul.appendChild(el("li", null, topicById(id).sentence)); });
-    content.appendChild(ul);
+    var chosen = chosenTopics();
+    if (chosen[0].id === "unklar") {
+      content.appendChild(el("p", "analyse__fb-lead", chosen[0].sentence));
+    } else {
+      var intro = chosen.length > 1 ? fill(T.fb_intro_multi, { n: chosen.length }) : fill(T.fb_intro, { topic: chosen[0].label });
+      content.appendChild(el("p", "analyse__fb-lead", intro));
+      var ul = el("ul", "analyse__fb-list");
+      chosen.forEach(function (t) { ul.appendChild(el("li", null, t.sentence)); });
+      content.appendChild(ul);
+    }
     if (T.fb_kind[state.phase]) content.appendChild(el("p", null, T.fb_kind[state.phase]));
     content.appendChild(el("p", null, T.fb_close));
     content.appendChild(el("p", "analyse__note", T.fb_note));
@@ -356,8 +363,8 @@
     var sum = el("div", "analyse__summary");
     sum.appendChild(el("span", "analyse__summary-k", T.summary_label));
     var chips = el("ul", "analyse__tags");
-    state.topics.forEach(function (id) { chips.appendChild(el("li", null, topicById(id).label)); });
-    var lead = leadTopic(), ph = lead.opts.filter(function (o) { return o[0] === state.phase; })[0];
+    chosenTopics().forEach(function (t) { chips.appendChild(el("li", null, t.label)); });
+    var lead = followUp(), ph = lead.opts.filter(function (o) { return o[0] === state.phase; })[0];
     if (ph) chips.appendChild(el("li", null, ph[1]));
     var sz = T.sizes.filter(function (s) { return s[0] === state.size; })[0];
     if (sz) chips.appendChild(el("li", null, sz[1].replace("|", "")));
@@ -433,7 +440,7 @@
     var data = new FormData(form);
     data.append("lang", T.lang);
     data.append("source", "analyse");
-    data.append("analyse_topics", state.topics.join(","));
+    data.append("analyse_topics", chosenTopics().map(function (x) { return x.id; }).join(","));
     data.append("analyse_phase", state.phase);
     data.append("analyse_size", state.size);
     if (data.get("website")) { /* Honeypot: scheinbarer Erfolg, nichts wird gesendet */
