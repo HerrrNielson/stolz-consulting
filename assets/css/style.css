@@ -492,10 +492,11 @@ mark.todo { padding: 1px 6px; font-weight: 600; color: #5a1f19; background: #ffe
   .hero__actions .btn { flex: 1 1 100%; }
   .hero__media { max-width: 240px; }
   .facts__list { grid-template-columns: 1fr; }
-  .facts__list li, .facts__list li:first-child { display: flex; align-items: baseline; gap: 18px; padding: 20px 0; border-left: 0; border-top: 1px solid var(--line); }
+  /* Kennzahlen: Zahl über Beschriftung, alle gleich zentriert (unabhängig von der Zahlenbreite) */
+  .facts__list li, .facts__list li:first-child { padding: 22px 0; border-left: 0; border-top: 1px solid var(--line); text-align: center; }
   .facts__list li:first-child { border-top: 0; }
-  .facts__num { min-width: 3.4ch; font-size: 2.2rem; }
-  .facts__label { margin-top: 0; max-width: none; }
+  .facts__num { font-size: 2.4rem; }
+  .facts__label { margin: 8px auto 0; text-wrap: balance; }
   .svc-cards, .focus { grid-template-columns: 1fr; }
   .svc-cards > li:last-child { grid-column: auto; }
   .profile__aside { grid-template-columns: 1fr; }
@@ -531,3 +532,33 @@ mark.todo { padding: 1px 6px; font-weight: 600; color: #5a1f19; background: #ffe
 .section--flush { padding-top: clamp(16px, 2vw, 24px); }
 .k--gap { margin-top: 24px; }
 .site-footer { padding-bottom: 64px; }   /* Platz für den schwebenden Orientierungs-Button */
+
+/* ---------- Smartphone ---------- */
+.eyebrow, .site-footer__bottom > span { text-wrap: balance; }
+.page-404 .site-footer__bottom { border-top: 0; }
+.site-footer__break { display: none; }
+
+@media (max-width: 640px) {
+  /* Porträt mittig; die 16 px rechts gleichen die versetzte Goldlinie aus */
+  .hero__media, .shortprofile__media { justify-self: center; width: 100%; margin-right: 16px; }
+  .profile__aside { justify-items: center; }
+  .profile__aside .frame { width: 100%; margin-right: 16px; }
+  .profile__card { justify-self: stretch; text-align: center; }
+  .hero__actions .btn { padding-inline: 16px; gap: 8px; }
+  .cta .eyebrow::before, .cta .eyebrow::after { display: none; }
+  .cta .btn { padding-inline: 16px; gap: 8px; }
+  /* Fußzeile: Rechtliches in einer Zeile, Sprachen darunter */
+  .site-footer__break { display: block; flex-basis: 100%; }
+}
+
+/* Tippflächen mindestens 44 px */
+@media (max-width: 900px) {
+  .brand { min-height: 44px; justify-content: center; }
+  .link-arrow { padding-top: 14px; }
+  .site-footer__contact a, .site-footer__links a, .contact-info a, .nav__tel, .nav__mail, .analyse__direct { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer__links { row-gap: 0; }
+  .site-footer__links a { min-width: 44px; }
+  .legal dd a { display: inline-block; padding-block: 10px; margin-block: -10px; line-height: 24px; }   /* Tippfläche ohne Zusatzabstand */
+  .site-footer__contact a { margin-block: -10px; }
+  .nav .lang__item { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+}

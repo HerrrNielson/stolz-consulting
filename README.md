@@ -104,6 +104,16 @@ gestrichelte Bögen vom Sitz). Darunter eine Legende/Liste (auch für Screenread
 - **Bedienung:** Hover, Tastaturfokus (Tab) oder Tippen auf einen Marker zeigt „Ort: Stationen“; Esc/Klick daneben schließt. Auf Mobil sind die Marker vergrößert.
 - **Ungeprüft:** Screenreader, echte Touch-Geräte, emuliertes `prefers-reduced-motion` im Browser (nur per Code/CSS geprüft), Safari.
 
+## Smartphone-Ansicht
+
+- Bis 640 px: Kennzahlen untereinander und zentriert, Porträt mittig, der Orientierungs-Button ist rund und zeigt nur
+  das Symbol (Text bleibt für Screenreader), in der Fußzeile stehen die Sprachen in einer eigenen Zeile.
+- Bis 900 px: Navigations-, Fußzeilen- und Kontaktlinks haben mindestens 44 px Tippfläche (Links im Fließtext nicht).
+  Die Marker der Weltkarte sind kleiner (ca. 12–19 px); die Liste darunter zeigt dieselben Angaben.
+- Gedankenstriche bekommen beim Bauen ein geschütztes Leerzeichen davor (kein Strich am Zeilenanfang).
+- Referenzlogos mit viel Weißraum (voestalpine, Frauenthal, Security KAG) sind in `assets/img/referenzen/` beschnitten.
+- Geprüft mit Edge (headless, Handy-Emulation) bei 320/375/390/430 px, nicht auf echten Geräten und nicht in Safari.
+
 ## Erweiterungspunkte
 
 - Weitere Skripte/Styles/Markup für alle Seiten: `EXTRA_SCRIPTS`, `EXTRA_STYLES`, `EXTRA_BODY` in `build.py`.

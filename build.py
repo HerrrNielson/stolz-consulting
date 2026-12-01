@@ -935,10 +935,11 @@ def layout(key, lang, body):
         </div>
       </div>
       <div class="site-footer__bottom">
-        <span>© <span data-year>2026</span> Stolz Consulting · Mag. Dr. Sabine Stolz, MSc</span>
+        <span>© <span data-year>2026</span> Stolz Consulting · Mag.&nbsp;Dr. Sabine Stolz, MSc</span>
         <nav class="site-footer__links" aria-label="{esc(u['footer_nav'])}">
           <a href="{L('impressum')}">{esc(u['imprint'])}</a>
           <a href="{L('datenschutz')}">{esc(u['privacy'])}</a>
+          <span class="site-footer__break" aria-hidden="true"></span>
           {others}
         </nav>
       </div>
@@ -1009,7 +1010,7 @@ def write_404():
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">404</p>
-        <h1 class="h1">Seite nicht gefunden · Page not found</h1>
+        <h1 class="h1">Seite nicht gefunden&nbsp;· Page not found</h1>
       </div>
     </section>
     <section class="section">
@@ -1017,7 +1018,7 @@ def write_404():
     </section>
   </main>
   <footer class="site-footer"><div class="container"><div class="site-footer__bottom">
-    <span>© Stolz Consulting · Mag. Dr. Sabine Stolz, MSc</span>
+    <span>© Stolz Consulting · Mag.&nbsp;Dr. Sabine Stolz, MSc</span>
     <nav class="site-footer__links" aria-label="Sprachen / Languages"><a href="/" lang="de" hreflang="de">Deutsch</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/fr/" lang="fr" hreflang="fr">Français</a></nav>
   </div></div></footer>
 </body>
@@ -1034,6 +1035,7 @@ def main():
             body = fn(lang)
             if lang == "fr":
                 body = fr_typo(body)
+            body = body.replace(" – ", "\u00a0– ")   # Gedankenstrich nicht an den Zeilenanfang
             out = ROOT / url_path(lang, key) / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(layout(key, lang, body), encoding="utf-8")
