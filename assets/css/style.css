@@ -196,7 +196,7 @@ a[href^="mailto:"], a[href^="tel:"], .url { overflow-wrap: anywhere; }   /* einz
 .frame { position: relative; width: 100%; }
 .frame::before { content: ""; position: absolute; z-index: 0; inset: 16px -16px -16px 16px; border: 1px solid var(--gold); border-radius: 14px; }
 .frame picture { position: relative; z-index: 1; display: block; }
-.frame img { width: 100%; max-width: none; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 12%; border-radius: 14px; box-shadow: var(--shadow); }
+.frame img { width: 100%; max-width: none; aspect-ratio: 5 / 6; object-fit: cover; object-position: center; border-radius: 14px; box-shadow: var(--shadow); }
 
 /* CTA: helle Sandfläche, feine Goldlinie, vollständig zentriert */
 .section--cta { padding: clamp(64px, 8vw, 112px) 0; }

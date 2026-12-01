@@ -180,13 +180,17 @@ DATA = dict(
         h_info="Angaben gemäß österreichischen Informationspflichten (ECG, GewO)",
         k_phone="Telefon:", k_email="E-Mail:", k_web="Website:",
         k_owner="Unternehmer/in:", v_owner="Mag. Dr. Sabine Stolz, MSc (Einzelunternehmen)",
-        # Pflichtangaben, deren Inhalt nicht bekannt ist -> werden als [BITTE ERGÄNZEN] markiert
-        todo_rows=["Unternehmensgegenstand:", "UID-Nummer:", "Firmenbuchnummer und Firmenbuchgericht (falls eingetragen):",
-                   "Gewerbe / Berufsbezeichnung:", "Zuständige Kammer / Berufsverband:",
-                   "Aufsichts- bzw. Gewerbebehörde:", "Anwendbare Rechtsvorschriften (z. B. Gewerbeordnung, abrufbar unter www.ris.bka.gv.at):"],
+        # Pflichtangaben: (Bezeichnung, Wert[, Link]); Quellen siehe README
+        rows=[("Unternehmensgegenstand:", "Unternehmensberatung"),
+              ("Gewerbe:", "Unternehmensberatung einschließlich der Unternehmensorganisation"),
+              ("Berufsbezeichnung:", "Unternehmensberaterin (verliehen in Österreich)"),
+              ("Standort der Gewerbeberechtigung:", "Brünngraben 10, 8444 St. Andrä-Höch"),
+              ("Kammer / Berufsverband:", "Wirtschaftskammer Steiermark, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)"),
+              ("Gewerbebehörde:", "Bezirkshauptmannschaft Leibnitz"),
+              ("Anwendbare Rechtsvorschriften:", "Gewerbeordnung 1994 (GewO 1994), abrufbar unter www.ris.bka.gv.at", "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517")],
         sections=[
             ("Offenlegung gemäß Mediengesetz", ["Medieninhaberin und Herausgeberin: Mag. Dr. Sabine Stolz, MSc, Anschrift wie oben.",
-                                                 "Grundlegende Richtung: Information über die Leistungen und Kompetenzen von Stolz Consulting. [BITTE ERGÄNZEN: Wortlaut bestätigen]"]),
+                                                 "Grundlegende Richtung: Information über die Leistungen und Kompetenzen von Stolz Consulting."]),
             ("Haftung für Inhalte", ["Die Inhalte dieser Website werden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen."]),
             ("Haftung für Links", ["Diese Website kann Links zu externen Websites enthalten. Für deren Inhalte ist ausschließlich der jeweilige Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar."]),
             ("Urheberrecht", ["Die auf dieser Website veröffentlichten Inhalte und Werke unterliegen dem Urheberrecht. Jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung der jeweiligen Rechteinhaberin oder des jeweiligen Rechteinhabers."]),

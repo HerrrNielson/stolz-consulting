@@ -324,8 +324,8 @@ def page_home(lang):
         </div>
         <div class="hero__media"><div class="frame">
           <picture>
-            <source type="image/webp" srcset="{a('img/portrait.webp')}">
-            <img src="{a('img/portrait.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" fetchpriority="high" decoding="async">
+            <source type="image/webp" srcset="{a('img/portrait-v2.webp')}">
+            <img src="{a('img/portrait-v2.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" fetchpriority="high" decoding="async">
           </picture>
         </div></div>
       </div>
@@ -364,8 +364,8 @@ def page_home(lang):
       <div class="container shortprofile">
         <div class="shortprofile__media reveal"><div class="frame">
           <picture>
-            <source type="image/webp" srcset="{a('img/portrait.webp')}">
-            <img src="{a('img/portrait.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="{a('img/portrait-v2.webp')}">
+            <img src="{a('img/portrait-v2.jpg')}" alt="{esc(t['portrait_alt'])}" width="313" height="376" loading="lazy" decoding="async">
           </picture>
         </div></div>
         <div data-stagger>
@@ -469,8 +469,8 @@ def page_profil(lang):
       <div class="container profile">
         <aside class="profile__aside reveal">
           <div class="frame"><picture>
-            <source type="image/webp" srcset="{a('img/portrait.webp')}">
-            <img src="{a('img/portrait.jpg')}" alt="{esc(t['alt'])}" width="313" height="376" decoding="async">
+            <source type="image/webp" srcset="{a('img/portrait-v2.webp')}">
+            <img src="{a('img/portrait-v2.jpg')}" alt="{esc(t['alt'])}" width="313" height="376" decoding="async">
           </picture></div>
           <div class="profile__card">
             <p class="name">Mag. Dr. Sabine Stolz, MSc</p>
@@ -725,11 +725,14 @@ def legal_sections(sections):
 
 
 def page_impressum(lang):
-    # RECHTLICH: von Fachperson zu prüfen (ECG § 5, GewO § 63, MedienG § 25). Fehlende Angaben stehen als
-    # [BITTE ERGÄNZEN] in i18n/<sprache>.py (todo_rows, sections) und werden sichtbar markiert.
+    # RECHTLICH: von Fachperson zu prüfen (ECG § 5, GewO § 63, MedienG § 25). Die Angaben stehen in
+    # i18n/<sprache>.py (rows, sections). UID und Firmenbuch entfallen (siehe README).
     D = LANGS[lang]
     t, u, c = D["impressum"], D["ui"], CONTACT
-    todo = "".join(f'<dt>{esc(lbl)}</dt><dd>{legal_text("[BITTE ERGÄNZEN]")}</dd>' for lbl in t["todo_rows"])
+    def value(text, url=None):
+        return f'<a href="{esc(url)}" rel="noopener">{esc(text)}</a>' if url else esc(text)
+
+    rows = "".join(f"<dt>{esc(r[0])}</dt><dd>{value(*r[1:])}</dd>" for r in t["rows"])
     return page_hero(t, lead=False) + f"""
     <section class="section">
       <div class="container container--narrow legal">
@@ -740,7 +743,7 @@ def page_impressum(lang):
           <dt>{esc(t['k_email'])}</dt><dd><a href="mailto:{c['email']}">{c['email']}</a></dd>
           <dt>{esc(t['k_web'])}</dt><dd><a href="{DOMAIN}/">{DOMAIN}/</a></dd>
           <dt>{esc(t['k_owner'])}</dt><dd>{esc(t['v_owner'])}</dd>
-          {todo}
+          {rows}
         </dl>
         {legal_sections(t['sections'])}
       </div>

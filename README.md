@@ -69,9 +69,17 @@ Es werden keine Zusatzpakete benötigt (nur Python 3).
   nur wo der Name es eindeutig hergibt, der Rest steht unter „Weitere Unternehmen“).
 - **Fallbeispiele und Kundenstimmen:** Struktur vorbereitet (`CASE_STUDIES`, `TESTIMONIALS` in `build.py`,
   TODO-Kommentar). Solange die Listen leer sind, wird **nichts** ausgegeben. Nur mit echten, freigegebenen Inhalten füllen.
-- **Rechtstexte:** Impressum (`impressum.todo_rows`, `sections`) und Datenschutz enthalten sichtbar markierte
-  `[BITTE ERGÄNZEN]`-Platzhalter (gelb hinterlegt). `python build.py` meldet am Ende, wo noch welche offen sind.
-  Alle Rechtstexte (alle Sprachen) sind **von einer Fachperson zu prüfen**.
+- **Rechtstexte:** Impressum (`impressum.rows` = Bezeichnung, Wert, optional Link; dazu `sections`) ist ausgefüllt.
+  In der Datenschutzerklärung steht noch der sichtbar markierte `[BITTE ERGÄNZEN]`-Platzhalter zum Hosting
+  (`python build.py` meldet ihn am Ende). Alle Rechtstexte (alle Sprachen) sind **von einer Fachperson zu prüfen**.
+- **Herkunft der Impressum-Angaben (Stand 1.12.2026):**
+  - Amtlich belegt über die [GISA-Abfrage](https://www.gisa.gv.at/abfrage) (GISA-Zahl 20247416, aufrecht seit 14.10.2014):
+    Gewerbewortlaut „Unternehmensberatung einschließlich der Unternehmensorganisation“, Standort 8444 St. Andrä-Höch.
+  - Abgeleitet (vor Livegang bestätigen): Gewerbebehörde BH Leibnitz (nach Standort), Kammer WKO Steiermark,
+    Fachgruppe UBIT (Mitgliedschaft folgt aus der Gewerbeberechtigung), Unternehmensgegenstand, Berufsbezeichnung.
+  - Keine Firmenbuch-Angaben (nicht eingetragen). Keine UID: keine gefunden; falls vorhanden, als Zeile ergänzen (ECG § 5).
+  - **Offen:** GISA führt die Berechtigung unter einem abweichenden Familiennamen. Mit Frau Stolz klären, welcher Name
+    im Impressum stehen muss (GewO § 63), bevor die Seite live geht.
 
 ## Weltkarte (Referenzseite)
 
@@ -156,7 +164,10 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
 - **Buttons:** runde Pillen; Primär in Gold (heller Gold-Verlauf, dunkler Text) mit Lift, Glanzstreifen, wanderndem Pfeil und leichtem
   Magnet-Effekt (nur Maus), Sekundär als Linie mit dunkler Füllung beim Hover; gilt auch für den schwebenden Orientierungs-Button.
   `prefers-reduced-motion` schaltet Lift, Glanz und Magnet ab.
-- **Porträt:** überall dieselbe Klasse `.frame` (abgerundetes Rechteck, Radius 14 px, versetzte Goldlinie), Format 5:6 (`aspect-ratio`, `object-position: 50% 12%`, `width/height` 313×376 am `<img>`).
+- **Porträt:** überall dieselbe Klasse `.frame` (abgerundetes Rechteck, Radius 14 px, versetzte Goldlinie), Format 5:6.
+  `assets/img/portrait-v2.jpg`/`.webp` sind bereits auf 313×376 zugeschnitten (aus `original/portrait.jpg`, 313×474,
+  Zeilen 40–416). Bei neuem Zuschnitt neuen Dateinamen vergeben (Browser-Cache). `og-image.jpg` enthält das Porträt
+  fest eingerechnet, im früheren, höheren Ausschnitt.
 - **Schriften:** Source Serif 4 (Überschriften, Gewicht 500) und Inter (Text) – **lokal gehostet** (`assets/fonts/`,
   `font-display: swap`, Preload je Sprache, Kyrillisch für RU). Keine Verbindung zu Google Fonts.
 - **Prinzipien:** ruhig und viel Weißraum, flache Karten (Radius 16 px, 1-px-Linie), runde Buttons, Serif-Überschriften im Gewicht 400,
@@ -198,8 +209,9 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
 5. **404-Seite:** eine nicht existierende Adresse aufrufen (z. B. `/gibtsnicht`) → `404.html` erscheint.
 6. **Suchmaschinen:** `https://www.stolz-consulting.net/sitemap.xml` in der Google Search Console / Bing Webmaster Tools
    einreichen; Social-Vorschau mit dem Facebook-Sharing-Debugger bzw. LinkedIn Post Inspector testen.
-7. **Platzhalter schließen:** `python build.py` listet am Ende alle offenen `[BITTE ERGÄNZEN]`-Stellen (Impressum, Hosting im
-   Datenschutz). Vor Livegang alle ergänzen und die Rechtstexte juristisch prüfen lassen.
+7. **Offene Punkte schließen:** `python build.py` listet am Ende alle offenen `[BITTE ERGÄNZEN]`-Stellen (derzeit
+   Hosting im Datenschutz). Namen, Behörde, Kammer und UID im Impressum bestätigen lassen (siehe „Inhalte“) und die
+   Rechtstexte juristisch prüfen lassen.
 8. Alte Website: Vor dem Umschalten die alten URLs prüfen; wenn sie sich unterscheiden, 301-Weiterleitungen in `.htaccess` ergänzen.
 
 **Andere Server:** nginx/IIS ignorieren `.htaccess`. Dort gleichwertig einrichten: Weiterleitung auf `https://www…`,
