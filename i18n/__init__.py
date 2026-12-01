@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Sprachdaten für build.py – eine Datei pro Sprache (de.py, en.py, fr.py, ru.py).
+Sprachdaten für build.py – eine Datei pro Sprache (de.py, en.py, fr.py).
 
 Neue Sprache ergänzen:
   1. i18n/xx.py nach dem Muster von de.py anlegen (Variable DATA)
@@ -19,12 +19,12 @@ Auszeichnung *Text* in Überschriften wird zu <em>Text</em>.
 
 Deutsch liegt unter /, alle anderen Sprachen unter /<code>/.
 """
-from . import de, en, fr, ru
-from . import analyse_de, analyse_en, analyse_fr, analyse_ru
+from . import de, en, fr
+from . import analyse_de, analyse_en, analyse_fr
 
 # Texte des Orientierungs-Checks (Popup) liegen in analyse_<sprache>.py und hängen als DATA["analyse"] an
-for _d, _a in ((de, analyse_de), (en, analyse_en), (fr, analyse_fr), (ru, analyse_ru)):
+for _d, _a in ((de, analyse_de), (en, analyse_en), (fr, analyse_fr)):
     _d.DATA["analyse"] = _a.ANALYSE
 
-LANGUAGES = [de.DATA, en.DATA, fr.DATA, ru.DATA]
+LANGUAGES = [de.DATA, en.DATA, fr.DATA]
 DEFAULT_LANG = "de"

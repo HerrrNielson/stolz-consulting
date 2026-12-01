@@ -5,7 +5,7 @@
  * Voraussetzung: PHP-Hosting mit funktionierendem Mailversand (noch auf dem Zielserver zu testen).
  *
  * - Antwort immer als JSON: {"ok": true|false, "code": "...", "message": "..."} – "message" in der
- *   Sprache des Formulars (de/en/fr/ru). Die Website-Texte stehen zusätzlich in i18n/<sprache>.py.
+ *   Sprache des Formulars (de/en/fr). Die Website-Texte stehen zusätzlich in i18n/<sprache>.py.
  * - Pflichtfelder: name, email, message, consent. Honeypot-Feld: "website" (muss leer bleiben).
  * - Header-Injection: Zeilenumbrüche in Name/E-Mail/Betreff führen zur Ablehnung; im Mail-Header
  *   stehen nur feste Werte bzw. die validierte E-Mail-Adresse.
@@ -37,11 +37,6 @@ const MESSAGES = [
         'ok'      => "Merci, votre message m’est bien parvenu.",
         'invalid' => "Veuillez remplir tous les champs obligatoires, indiquer une adresse e-mail valide et confirmer la politique de confidentialité.",
         'error'   => "Votre message n’a malheureusement pas pu être envoyé. Veuillez réessayer plus tard ou écrire directement à office@stolz-consulting.net.",
-    ],
-    'ru' => [
-        'ok'      => 'Благодарю Вас, Ваше сообщение получено.',
-        'invalid' => 'Пожалуйста, заполните все обязательные поля, укажите действительный адрес электронной почты и подтвердите политику конфиденциальности.',
-        'error'   => 'К сожалению, сообщение не удалось отправить. Пожалуйста, повторите попытку позже или напишите напрямую на office@stolz-consulting.net.',
     ],
 ];
 

@@ -1,33 +1,33 @@
 # Stolz Consulting – Website
 
 Statische Neuauflage von [stolz-consulting.net](https://www.stolz-consulting.net/)
-(Mag. Dr. Sabine Stolz, MSc) – vier Sprachen: Deutsch unter `/`, Englisch `/en/`,
-Französisch `/fr/`, Russisch `/ru/`.
+(Mag. Dr. Sabine Stolz, MSc) – drei Sprachen: Deutsch unter `/`, Englisch `/en/`,
+Französisch `/fr/`. Die frühere russische Version wurde entfernt; `.htaccess` leitet `/ru/…` per 301 auf `/`.
 
-Inhalte, Farben und Bilder stammen von der bestehenden Website. EN/FR/RU sind
+Inhalte, Farben und Bilder stammen von der bestehenden Website. EN/FR sind
 Übersetzungen der deutschen Originaltexte.
-**FR und RU (insbesondere die rechtlichen Seiten) müssen vor dem Livegang von
+**FR (insbesondere die rechtlichen Seiten) müssen vor dem Livegang von
 Muttersprachler/innen bzw. einer Fachperson geprüft werden.**
 
 ## Seiten
 
-| Seite | DE | EN | FR | RU |
-|---|---|---|---|---|
-| Start | `/` | `/en/` | `/fr/` | `/ru/` |
-| Leistungen | `/leistungen/` | `/en/services/` | `/fr/services/` | `/ru/services/` |
-| Profil | `/profil/` | `/en/profile/` | `/fr/profil/` | `/ru/profile/` |
-| Referenzen | `/referenzen/` | `/en/references/` | `/fr/references/` | `/ru/references/` |
-| Kontakt | `/kontakt/` | `/en/contact/` | `/fr/contact/` | `/ru/contact/` |
-| Impressum | `/impressum/` | `/en/imprint/` | `/fr/mentions-legales/` | `/ru/imprint/` |
-| Datenschutz | `/datenschutz/` | `/en/privacy/` | `/fr/confidentialite/` | `/ru/privacy/` |
+| Seite | DE | EN | FR |
+|---|---|---|---|
+| Start | `/` | `/en/` | `/fr/` |
+| Leistungen | `/leistungen/` | `/en/services/` | `/fr/services/` |
+| Profil | `/profil/` | `/en/profile/` | `/fr/profil/` |
+| Referenzen | `/referenzen/` | `/en/references/` | `/fr/references/` |
+| Kontakt | `/kontakt/` | `/en/contact/` | `/fr/contact/` |
+| Impressum | `/impressum/` | `/en/imprint/` | `/fr/mentions-legales/` |
+| Datenschutz | `/datenschutz/` | `/en/privacy/` | `/fr/confidentialite/` |
 
 ## Struktur
 
 ```
 build.py              Seitengenerator: HTML-Templates, Layout, hreflang, Sitemap
-i18n/                 Texte – eine Datei je Sprache (de.py, en.py, fr.py, ru.py)
+i18n/                 Texte – eine Datei je Sprache (de.py, en.py, fr.py)
 contact.php           Handler für das Kontaktformular (versendet per PHP mail())
-assets/css/fonts.css  lokale @font-face-Regeln (Inter, Source Serif 4; latin, latin-ext, cyrillic)
+assets/css/fonts.css  lokale @font-face-Regeln (Inter, Source Serif 4; latin, latin-ext)
 assets/css/style.css  Stylesheet (Tokens, Komponenten, Motion, Responsive)
 mapdata.py            Kartengeometrie (erzeugt von tools/make_map.py, nicht von Hand bearbeiten)
 tools/make_map.py     erzeugt mapdata.py aus Natural-Earth-Daten
@@ -83,12 +83,12 @@ Es werden keine Zusatzpakete benötigt (nur Python 3).
 
 ## Weltkarte (Referenzseite)
 
-Auf `/referenzen/` (und `/en/references/`, `/fr/references/`, `/ru/references/`) zeigt eine Inline-SVG-Weltkarte, wo Auslandserfahrung besteht:
+Auf `/referenzen/` (und `/en/references/`, `/fr/references/`) zeigt eine Inline-SVG-Weltkarte, wo Auslandserfahrung besteht:
 Sitz Österreich (Ring-Marker mit sanftem Puls), Auslandserfahrung in Russland, Baltikum, China, USA, Frankreich, Deutschland (Punkt-Marker,
 gestrichelte Bögen vom Sitz). Darunter eine Legende/Liste (auch für Screenreader und Mobil). Keine externen Bibliotheken oder Requests.
 
 - **Orte ergänzen:** `MAP_PLACES` oben in `build.py` – ein Eintrag je Ort (`id`, `kind` "home"/"abroad", `lon`/`lat`, `iso`, `region`,
-  `label` in DE/EN/FR/RU, `stations`). Nur belegte Orte eintragen. Ein Land, das noch nicht in `HIGHLIGHT` (`tools/make_map.py`) steht,
+  `label` in DE/EN/FR, `stations`). Nur belegte Orte eintragen. Ein Land, das noch nicht in `HIGHLIGHT` (`tools/make_map.py`) steht,
   dort ergänzen und `python tools/make_map.py <ne_110m_admin_0_countries.geojson>` ausführen (erzeugt `mapdata.py`), dann `python build.py`.
   Die Marker stehen nur ungefähr im Land bzw. in der Region (keine Stadtangabe). Das Baltikum ist eine Region (Estland/Lettland/Litauen
   zart getönt), nicht auf ein Land festgelegt.
@@ -115,7 +115,7 @@ Folgefrage zum Thema + optional Unternehmensgröße → kurze, allgemeine Rückm
 Telefon/Nachricht, Datenschutz-Checkbox) → Erfolgs- bzw. Fehleransicht. Ziel ist ein *unverbindliches Orientierungsgespräch*
 (kein „gratis“, kein Countdown, keine Knappheit).
 
-- **Dateien:** `assets/js/analyse.js`, `assets/css/analyse.css`, Texte in `i18n/analyse_<de|en|fr|ru>.py`
+- **Dateien:** `assets/js/analyse.js`, `assets/css/analyse.css`, Texte in `i18n/analyse_<de|en|fr>.py`
   (von `build.py` als JSON `#analyse-data` je Seite eingebettet – im JS stehen keine Texte), `analyse_block()` in `build.py`,
   Handler `contact.php` (`source=analyse`).
 - **Auslöser:** frühestens nach 40 s **oder** ca. 50 % Scrolltiefe (was zuerst eintritt), nur einmal pro Besuch
@@ -132,14 +132,14 @@ Telefon/Nachricht, Datenschutz-Checkbox) → Erfolgs- bzw. Fehleransicht. Ziel i
 - **Datenschutz:** keine Tracker, keine Cookies, keine externen Dienste. Antworten liegen nur im Arbeitsspeicher und gehen
   erst beim Absenden an `contact.php`. Die Datenschutzseite hat in allen Sprachen einen Abschnitt dazu (rechtlich zu prüfen).
 - **Mail:** `contact.php` übersetzt die IDs über Whitelists (`ANALYSE_TOPICS/PHASES/SIZES`) in einen übersichtlichen Block
-  „Orientierungs-Check“; bei `source=analyse` ist die Nachricht optional. Neue Themen: in `analyse_<sprache>.py` (alle 4) und
+  „Orientierungs-Check“; bei `source=analyse` ist die Nachricht optional. Neue Themen: in `analyse_<sprache>.py` (alle 3) und
   in der Whitelist ergänzen.
-- **Ungeprüft:** echter Mailversand und `php -l` (PHP lokal nicht installiert); FR/RU-Texte brauchen Muttersprachler/innen-Prüfung.
+- **Ungeprüft:** echter Mailversand und `php -l` (PHP lokal nicht installiert); FR-Texte brauchen Muttersprachler/innen-Prüfung.
 
 ## Kontaktformular
 
 Das Formular sendet an `contact.php`, das die Anfrage an `office@stolz-consulting.net`
-weiterleitet (Formularsprache DE/EN/FR/RU wird im Betreff vermerkt). Voraussetzung ist ein
+weiterleitet (Formularsprache DE/EN/FR wird im Betreff vermerkt). Voraussetzung ist ein
 Webspace mit PHP und funktionierendem Mailversand. Ist kein PHP verfügbar, öffnet sich als
 Fallback das E-Mail-Programm des Besuchers mit der vorausgefüllten Nachricht.
 
@@ -169,7 +169,7 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
   Zeilen 40–416). Bei neuem Zuschnitt neuen Dateinamen vergeben (Browser-Cache). `og-image.jpg` enthält das Porträt
   fest eingerechnet, im früheren, höheren Ausschnitt.
 - **Schriften:** Source Serif 4 (Überschriften, Gewicht 500) und Inter (Text) – **lokal gehostet** (`assets/fonts/`,
-  `font-display: swap`, Preload je Sprache, Kyrillisch für RU). Keine Verbindung zu Google Fonts.
+  `font-display: swap`, Preload). Keine Verbindung zu Google Fonts.
 - **Prinzipien:** ruhig und viel Weißraum, flache Karten (Radius 16 px, 1-px-Linie), runde Buttons, Serif-Überschriften im Gewicht 400,
   ein Hero je Startseite, Details in Akkordeons (`<details>`),
   Prozess-Diagramm in 3 Schritten, nur belegte Kennzahlen, keine erfundenen Inhalte. **Icons nur sparsam:** eigene Inline-SVG-Icons
@@ -177,8 +177,8 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
   Kontaktdaten (Beschriftung) und Listenpunkte (feine Goldlinie) kommen ohne Icons aus.
 - **Umbrüche:** keine automatische Silbentrennung (`hyphens: manual`, kein `&shy;` im Einsatz), `overflow-wrap: normal`
   (nur Mail-/Telefonlinks dürfen notfalls umbrechen), `text-wrap: balance` (Überschriften, Buttons) bzw. `pretty` (Text),
-  `clamp()`-Schriftgrößen, ab 380 px etwas kleinere Überschriften (lange Wörter in RU). Prüfung per Skript: Wörter, die über
-  Zeilen umbrechen, und horizontaler Überlauf bei 320/375/768/1024/1440 px auf allen 28 Seiten + 404 – keine Funde.
+  `clamp()`-Schriftgrößen, ab 380 px etwas kleinere Überschriften. Prüfung per Skript: Wörter, die über
+  Zeilen umbrechen, und horizontaler Überlauf bei 320/375/768/1024/1440 px auf allen Seiten + 404 – keine Funde.
 - **Bewegung:** nur kurzes, leises Einblenden (0,6 s, 12 px) per Intersection Observer, Fortschrittslinie, View Transitions als
   Progressive Enhancement; Buttons mit dezentem Hover (1 px). `prefers-reduced-motion` schaltet alles ab. Ohne JavaScript bleiben
   alle Inhalte sichtbar. Anker auf der Leistungsseite (`#erp` …) öffnen das passende Akkordeon; standardmäßig sind alle Punkte zugeklappt, ein sanfter Gold-Ring am Chevron-Button „atmet“ 4× (CSS, endet bei erster Bedienung; aus bei `prefers-reduced-motion`).
@@ -220,7 +220,7 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
 
 ## Qualitätssicherung (Paket 4)
 
-Geprüft: alle 28 Seiten bei 320/375/768/1440 px auf horizontalen Überlauf und abgeschnittenen Text (keine Funde),
-Überschriftenhierarchie, Alt-Texte, tote interne Links, deutsche Reste in EN/FR/RU, Farbkontraste, Formular- und
+Geprüft: alle Seiten bei 320/375/768/1440 px auf horizontalen Überlauf und abgeschnittenen Text (keine Funde),
+Überschriftenhierarchie, Alt-Texte, tote interne Links, deutsche Reste in EN/FR, Farbkontraste, Formular- und
 Popup-Bedienung (Tastatur, Esc, Fokus), keine externen Requests, CLS 0. Nicht automatisch prüfbar: Lighthouse (nicht
 ausgeführt), echter Mailversand, `php -l`, Screenreader.

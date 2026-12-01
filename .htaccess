@@ -17,6 +17,9 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP_HOST} !^www\. [NC]
   RewriteRule ^ https://www.stolz-consulting.net%{REQUEST_URI} [L,R=301]
 
+  # Die frühere russische Version: alte Adressen auf die deutsche Startseite
+  RewriteRule ^ru(/|$) / [R=301,L]
+
   # Build-/Quelldateien nicht ausliefern
   RewriteRule ^(build\.py|mapdata\.py|tools/|i18n/|README\.md|\.gitignore|\.claude/|__pycache__/) - [F,L]
 </IfModule>

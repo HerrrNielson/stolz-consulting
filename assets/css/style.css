@@ -408,10 +408,9 @@ mark.todo { padding: 1px 6px; font-weight: 600; color: #5a1f19; background: #ffe
 .site-footer__links { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 .site-footer__links a { text-decoration: none; }
 .site-footer__links a[aria-current="true"] { color: var(--gold-text); font-weight: 600; }
-html:not([lang="ru"]) .site-footer__links a[lang="ru"] { font-family: Arial, "Helvetica Neue", sans-serif; }
 
 /* 404 */
-.nf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.nf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .nf__item { padding: 24px; }
 .nf__item p { color: var(--muted); margin: 8px 0 20px; }
 
@@ -451,7 +450,6 @@ html:not([lang="ru"]) .site-footer__links a[lang="ru"] { font-family: Arial, "He
   .svc-cards > li, .svc-cards > li:nth-child(n+4) { grid-column: auto; }
   .svc-cards > li:last-child { grid-column: 1 / -1; }
   .site-footer__contact { grid-template-columns: 1fr 1fr; }
-  .nf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -487,6 +485,7 @@ html:not([lang="ru"]) .site-footer__links a[lang="ru"] { font-family: Arial, "He
   .steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 20px; }
   .step__num { grid-row: 1 / span 2; margin-bottom: 0; }
   .glance { grid-template-columns: 1fr; }
+  .nf { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -519,7 +518,7 @@ html:not([lang="ru"]) .site-footer__links a[lang="ru"] { font-family: Arial, "He
   .icon { width: 42px; height: 42px; }
 }
 
-/* Sehr schmale Telefone: lange Wörter (z. B. „Конфиденциальность“) sollen ohne Trennung in die Zeile passen */
+/* Sehr schmale Telefone: lange Wörter sollen ohne Trennung in die Zeile passen */
 @media (max-width: 380px) {
   .h1, .page-hero .h1 { font-size: 1.7rem; }
   .h2 { font-size: 1.5rem; }

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Stolz Consulting – statischer Seitengenerator (vier Sprachen: DE, EN, FR, RU).
+Stolz Consulting – statischer Seitengenerator (drei Sprachen: DE, EN, FR).
 
 Erzeugt alle HTML-Seiten sowie sitemap.xml und robots.txt. Nach jeder Änderung
 einfach neu ausführen:
@@ -61,19 +61,19 @@ EXTRA_BODY = ""                     # weiteres Markup vor </body>; das Popup-Mar
 # --------------------------------------------------------------------------
 MAP_PLACES = [
     dict(id="at", kind="home", lon=15.4, lat=46.8, iso=["AT"], region=False, stations=[],
-         label=dict(de="Österreich", en="Austria", fr="Autriche", ru="Австрия")),
+         label=dict(de="Österreich", en="Austria", fr="Autriche")),
     dict(id="ru", kind="abroad", lon=45, lat=56, iso=["RU"], region=False, stations=["VAE AG", "AVL"],
-         label=dict(de="Russland", en="Russia", fr="Russie", ru="Россия")),
+         label=dict(de="Russland", en="Russia", fr="Russie")),
     dict(id="baltic", kind="abroad", lon=24.5, lat=57.2, iso=["EE", "LV", "LT"], region=True, stations=["VAE AG"],
-         label=dict(de="Baltikum", en="Baltic region", fr="Pays baltes", ru="Прибалтика")),
+         label=dict(de="Baltikum", en="Baltic region", fr="Pays baltes")),
     dict(id="cn", kind="abroad", lon=104, lat=35, iso=["CN"], region=False, stations=["AVL"],
-         label=dict(de="China", en="China", fr="Chine", ru="Китай")),
+         label=dict(de="China", en="China", fr="Chine")),
     dict(id="us", kind="abroad", lon=-98, lat=39, iso=["US"], region=False, stations=["AVL"],
-         label=dict(de="USA", en="USA", fr="États-Unis", ru="США")),
+         label=dict(de="USA", en="USA", fr="États-Unis")),
     dict(id="fr", kind="abroad", lon=2.5, lat=46.6, iso=["FR"], region=False, stations=["AVL", "Ceram Catalysts"],
-         label=dict(de="Frankreich", en="France", fr="France", ru="Франция")),
+         label=dict(de="Frankreich", en="France", fr="France")),
     dict(id="de", kind="abroad", lon=10.3, lat=51, iso=["DE"], region=False, stations=["Ceram Catalysts"],
-         label=dict(de="Deutschland", en="Germany", fr="Allemagne", ru="Германия")),
+         label=dict(de="Deutschland", en="Germany", fr="Allemagne")),
 ]
 
 # Zusaetzliche Dateien nur auf einzelnen Seiten: {Seitenschluessel: (Styles, Skripte)}
@@ -119,7 +119,7 @@ REF_GROUP_ORDER = ["bildung", "dienst", "weitere"]
 # TODO(Inhalt): Fallbeispiele und Kundenstimmen – Struktur ist vorbereitet, aber absichtlich LEER.
 # Es gibt derzeit keine freigegebenen Inhalte; solange die Listen leer sind, wird auf der Live-Seite
 # nichts ausgegeben (kein Fake-Content). Befüllen nur mit echten, von den Kund/innen freigegebenen Inhalten:
-#   CASE_STUDIES.append({"title": {"de": "...", "en": "...", "fr": "...", "ru": "..."},
+#   CASE_STUDIES.append({"title": {"de": "...", "en": "...", "fr": "..."},
 #                        "text":  {"de": "...", ...},               # Ausgangslage / Vorgehen / Ergebnis
 #                        "meta":  {"de": "Branche · Thema", ...}})
 #   TESTIMONIALS.append({"quote": {"de": "...", ...}, "author": "Name, Funktion, Unternehmen"})
@@ -812,8 +812,6 @@ def switcher(key, lang):
 
 def font_preloads(key, lang):
     names = ["inter-normal-latin", "source-serif-4-normal-latin"]
-    if lang == "ru":
-        names = ["inter-normal-cyrillic", "source-serif-4-normal-cyrillic"]
     return "\n  ".join(
         f'<link rel="preload" href="{asset(key, lang, "fonts/" + n + ".woff2")}" as="font" type="font/woff2" crossorigin>'
         for n in names)
@@ -858,7 +856,7 @@ def layout(key, lang, body):
     extra_css = "".join(f'\n  <link rel="stylesheet" href="{a(s)}">' for s in EXTRA_STYLES + pg_css)
     extra_js = "".join(f'\n  <script src="{a(s)}" defer></script>' for s in EXTRA_SCRIPTS + pg_js)
     ld = f'\n  <script type="application/ld+json">{json_ld(lang)}</script>' if key == "home" else ""
-    others = "".join(   # alle vier Sprachen, die aktuelle ist markiert
+    others = "".join(   # alle Sprachen, die aktuelle ist markiert
         f'<a href="{rel(key, lang, key, x)}" lang="{x}" hreflang="{x}"' + (' aria-current="true"' if x == lang else "") + f'>{esc(LANGS[x]["name"])}</a>'
         for x in CODES)
     t_ = escape(title)
@@ -972,11 +970,10 @@ def write_sitemap():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /contact.php\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
 
-NOT_FOUND = {  # 404-Seite: sprachneutral, alle vier Sprachen untereinander (Hauptpfade absolut, da beliebig tief aufrufbar)
+NOT_FOUND = {  # 404-Seite: sprachneutral, alle Sprachen untereinander (Hauptpfade absolut, da beliebig tief aufrufbar)
     "de": ("Seite nicht gefunden", "Diese Adresse gibt es nicht (mehr). Bitte gehen Sie zur Startseite.", "Zur Startseite", "/"),
     "en": ("Page not found", "This address does not exist (any more). Please go to the home page.", "Go to home page", "/en/"),
     "fr": ("Page introuvable", "Cette adresse n’existe pas (ou plus). Veuillez retourner à la page d’accueil.", "Page d’accueil", "/fr/"),
-    "ru": ("Страница не найдена", "Такого адреса нет (или больше нет). Пожалуйста, перейдите на главную страницу.", "На главную", "/ru/"),
 }
 
 
@@ -1021,7 +1018,7 @@ def write_404():
   </main>
   <footer class="site-footer"><div class="container"><div class="site-footer__bottom">
     <span>© Stolz Consulting · Mag. Dr. Sabine Stolz, MSc</span>
-    <nav class="site-footer__links" aria-label="Sprachen / Languages"><a href="/" lang="de" hreflang="de">Deutsch</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a></nav>
+    <nav class="site-footer__links" aria-label="Sprachen / Languages"><a href="/" lang="de" hreflang="de">Deutsch</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/fr/" lang="fr" hreflang="fr">Français</a></nav>
   </div></div></footer>
 </body>
 </html>

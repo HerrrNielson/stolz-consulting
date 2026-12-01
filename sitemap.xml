@@ -5,7 +5,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/"/>
     <priority>1.0</priority>
   </url>
@@ -14,7 +13,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/"/>
     <priority>1.0</priority>
   </url>
@@ -23,16 +21,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/"/>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/"/>
     <priority>1.0</priority>
   </url>
@@ -41,7 +29,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/leistungen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/services/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/services/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/leistungen/"/>
     <priority>0.8</priority>
   </url>
@@ -50,7 +37,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/leistungen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/services/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/services/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/leistungen/"/>
     <priority>0.8</priority>
   </url>
@@ -59,16 +45,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/leistungen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/services/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/services/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/services/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/leistungen/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/services/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/leistungen/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/services/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/services/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/leistungen/"/>
     <priority>0.8</priority>
   </url>
@@ -77,7 +53,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/profil/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/profile/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/profil/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/profile/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/profil/"/>
     <priority>0.8</priority>
   </url>
@@ -86,7 +61,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/profil/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/profile/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/profil/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/profile/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/profil/"/>
     <priority>0.8</priority>
   </url>
@@ -95,16 +69,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/profil/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/profile/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/profil/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/profile/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/profil/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/profile/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/profil/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/profile/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/profil/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/profile/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/profil/"/>
     <priority>0.8</priority>
   </url>
@@ -113,7 +77,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/referenzen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/references/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/references/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/references/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/referenzen/"/>
     <priority>0.8</priority>
   </url>
@@ -122,7 +85,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/referenzen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/references/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/references/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/references/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/referenzen/"/>
     <priority>0.8</priority>
   </url>
@@ -131,16 +93,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/referenzen/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/references/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/references/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/references/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/referenzen/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/references/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/referenzen/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/references/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/references/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/references/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/referenzen/"/>
     <priority>0.8</priority>
   </url>
@@ -149,7 +101,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/kontakt/"/>
     <priority>0.8</priority>
   </url>
@@ -158,7 +109,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/kontakt/"/>
     <priority>0.8</priority>
   </url>
@@ -167,16 +117,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/kontakt/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/kontakt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/contact/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/kontakt/"/>
     <priority>0.8</priority>
   </url>
@@ -185,7 +125,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/impressum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/imprint/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/mentions-legales/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/imprint/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/impressum/"/>
     <priority>0.3</priority>
   </url>
@@ -194,7 +133,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/impressum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/imprint/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/mentions-legales/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/imprint/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/impressum/"/>
     <priority>0.3</priority>
   </url>
@@ -203,16 +141,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/impressum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/imprint/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/mentions-legales/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/imprint/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/impressum/"/>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/imprint/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/impressum/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/imprint/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/mentions-legales/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/imprint/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/impressum/"/>
     <priority>0.3</priority>
   </url>
@@ -221,7 +149,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/confidentialite/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/datenschutz/"/>
     <priority>0.3</priority>
   </url>
@@ -230,7 +157,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/confidentialite/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/datenschutz/"/>
     <priority>0.3</priority>
   </url>
@@ -239,16 +165,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/confidentialite/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/datenschutz/"/>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.stolz-consulting.net/ru/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.stolz-consulting.net/datenschutz/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.stolz-consulting.net/en/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stolz-consulting.net/fr/confidentialite/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.stolz-consulting.net/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stolz-consulting.net/datenschutz/"/>
     <priority>0.3</priority>
   </url>
