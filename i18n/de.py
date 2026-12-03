@@ -179,7 +179,7 @@ DATA = dict(
     impressum=dict(
         eyebrow="Rechtliches", h1="Impressum", role="Unternehmensberatung",
         h_info="Angaben gemäß österreichischen Informationspflichten (ECG, GewO)",
-        k_phone="Telefon:", k_email="E-Mail:", k_web="Website:",
+        k_phone="Telefon:", k_email="E-Mail:",
         k_owner="Unternehmer/in:", v_owner="Mag. Dr. Sabine Stolz, MSc (Einzelunternehmen)",
         # Pflichtangaben: (Bezeichnung, Wert[, Link]); Quellen siehe README
         rows=[("Unternehmensgegenstand:", "Unternehmensberatung einschließlich der Unternehmensorganisation"),

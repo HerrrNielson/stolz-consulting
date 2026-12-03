@@ -175,7 +175,7 @@ DATA = dict(
     impressum=dict(
         eyebrow="Legal", h1="Imprint", role="Management consulting",
         h_info="Information pursuant to Austrian disclosure requirements (E-Commerce Act, Trade Act)",
-        k_phone="Phone:", k_email="Email:", k_web="Website:",
+        k_phone="Phone:", k_email="Email:",
         k_owner="Proprietor:", v_owner="Mag. Dr. Sabine Stolz, MSc (sole proprietorship)",
         rows=[("Business purpose:", "Management consulting including business organisation"),
               ("Trade licence:", "Unternehmensberatung einschließlich der Unternehmensorganisation (management consulting including business organisation)"),

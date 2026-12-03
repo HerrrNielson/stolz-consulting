@@ -181,7 +181,7 @@ DATA = dict(
     impressum=dict(
         eyebrow="Informations légales", h1="Mentions légales", role="Conseil d’entreprise",
         h_info="Informations conformément aux obligations d’information en vigueur en Autriche (loi sur le commerce électronique, code de l’artisanat et du commerce)",
-        k_phone="Téléphone :", k_email="E-mail :", k_web="Site web :",
+        k_phone="Téléphone :", k_email="E-mail :",
         k_owner="Exploitante :", v_owner="Mag. Dr. Sabine Stolz, MSc (entreprise individuelle)",
         rows=[("Objet de l’entreprise :", "Conseil d’entreprise, organisation d’entreprise comprise"),
               ("Autorisation d’exercer :", "Unternehmensberatung einschließlich der Unternehmensorganisation (conseil d’entreprise, organisation d’entreprise comprise)"),
