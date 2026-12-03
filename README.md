@@ -180,8 +180,8 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
   `prefers-reduced-motion` schaltet Lift, Glanz und Magnet ab.
 - **Porträt:** überall dieselbe Klasse `.frame` (abgerundetes Rechteck, Radius 14 px, versetzte Goldlinie), Format 5:6.
   `assets/img/portrait-v2.jpg`/`.webp` sind bereits auf 313×376 zugeschnitten (aus `original/portrait.jpg`, 313×474,
-  Zeilen 40–416). Bei neuem Zuschnitt neuen Dateinamen vergeben (Browser-Cache). `og-image.jpg` enthält das Porträt
-  fest eingerechnet, im früheren, höheren Ausschnitt.
+  Zeilen 40–416). Bei neuem Zuschnitt neuen Dateinamen vergeben (Browser-Cache). `og-image.jpg` (1200×624) enthält das Porträt
+  fest eingerechnet, im selben 5:6-Ausschnitt mit abgerundeten Ecken und versetzter Goldlinie (Stand 3.12.2026).
 - **Schriften:** Source Serif 4 (Überschriften, Gewicht 500) und Inter (Text) – **lokal gehostet** (`assets/fonts/`,
   `font-display: swap`, Preload). Keine Verbindung zu Google Fonts.
 - **Prinzipien:** ruhig und viel Weißraum, flache Karten (Radius 16 px, 1-px-Linie), runde Buttons, Serif-Überschriften im Gewicht 400,
@@ -253,3 +253,9 @@ Geprüft: alle Seiten bei 320/375/768/1440 px auf horizontalen Überlauf und abg
 Überschriftenhierarchie, Alt-Texte, tote interne Links, deutsche Reste in EN/FR, Farbkontraste, Formular- und
 Popup-Bedienung (Tastatur, Esc, Fokus), keine externen Requests, CLS 0. Nicht automatisch prüfbar: Lighthouse (nicht
 ausgeführt), echter Mailversand, `php -l`, Screenreader.
+
+**Endprüfung (3.12.2026, Headless-Edge per Skript):** alle 22 Seiten bei 320/375/390/430/768/1024/1280/1440/1920 px
+(auch mit `prefers-reduced-motion`): kein Überlauf, keine Wortbrüche außer an Bindestrichen, keine Konsolenfehler,
+keine externen Requests; Links, Anker, Sprachumschalter, hreflang, canonical, Sitemap geprüft. Orientierungs-Check:
+alle 32 Themenauswahlen × alle Antworten × 3 Sprachen (366 Durchläufe, Versand simuliert) plus Verhalten (Exklusivität,
+Zurück/Ändern, Fokus, ESC, Fehlerfälle, Auslöser 40 s/50 %). Abkürzungen wie „z. B.“ setzt `build.py` mit geschütztem Leerzeichen.
