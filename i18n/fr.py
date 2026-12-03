@@ -176,6 +176,7 @@ DATA = dict(
         err="Votre message n’a malheureusement pas pu être envoyé. Veuillez réessayer plus tard ou écrire directement à office@stolz-consulting.net.",
         mailto="Votre logiciel de messagerie s’est ouvert avec votre message. Veuillez envoyer l’e-mail depuis celui-ci.",
         info="Coordonnées", role="Conseil d’entreprise", website="Site web",
+        vcard="Enregistrer le contact", vcard_job="Conseillère d’entreprise",
     ),
     impressum=dict(
         eyebrow="Informations légales", h1="Mentions légales", role="Conseil d’entreprise",

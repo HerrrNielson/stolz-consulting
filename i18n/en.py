@@ -170,6 +170,7 @@ DATA = dict(
         err="Unfortunately, your message could not be sent. Please try again later or write directly to office@stolz-consulting.net.",
         mailto="Your email program has been opened with your message. Please send the email from there.",
         info="Contact information", role="Management consulting", website="Website",
+        vcard="Save contact", vcard_job="Management consultant",
     ),
     impressum=dict(
         eyebrow="Legal", h1="Imprint", role="Management consulting",

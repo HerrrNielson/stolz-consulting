@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Stolz;Sabine;;Mag. Dr.;MSc
+FN:Mag. Dr. Sabine Stolz\, MSc
+ORG:Stolz Consulting
+TITLE:Management consultant
+TEL;TYPE=WORK,VOICE:+43 664 5302624
+EMAIL;TYPE=INTERNET,WORK:office@stolz-consulting.net
+ADR;TYPE=WORK:;;Brünngraben 10;St. Andrä-Höch;;8444;Austria
+URL:https://www.stolz-consulting.net/
+END:VCARD

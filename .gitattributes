@@ -1,0 +1,2 @@
+# vCard verlangt CRLF-Zeilenenden: Git darf sie nicht umwandeln
+*.vcf -text

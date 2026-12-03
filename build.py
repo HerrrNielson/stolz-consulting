@@ -667,6 +667,37 @@ def page_referenzen(lang):
 {cta_block(k, lang)}"""
 
 
+VCARD_FILE = "sabine-stolz.vcf"   # liegt neben der Kontaktseite jeder Sprache
+ICON_VCARD = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
+              'aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/>'
+              '<path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M14.5 10h3.5M14.5 14h3.5"/></svg>')
+
+
+def vcard(lang):
+    """Digitale Visitenkarte (vCard 3.0, CRLF) – nur Angaben, die öffentlich auf der Website stehen."""
+    D = LANGS[lang]
+    c = CONTACT
+    def v(text):  # Sonderzeichen in Werten maskieren (RFC 2426)
+        return text.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+    zip_code, town = c["city"].split(" ", 1)
+    phone = c["phone_href"].removeprefix("tel:")
+    phone = f"{phone[:3]} {phone[3:6]} {phone[6:]}"
+    lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        f"N:Stolz;Sabine;;{v('Mag. Dr.')};MSc",
+        f"FN:{v('Mag. Dr. Sabine Stolz, MSc')}",
+        "ORG:Stolz Consulting",
+        f"TITLE:{v(D['kontakt']['vcard_job'])}",
+        f"TEL;TYPE=WORK,VOICE:{phone}",
+        f"EMAIL;TYPE=INTERNET,WORK:{c['email']}",
+        f"ADR;TYPE=WORK:;;{v(c['street'])};{v(town)};;{zip_code};{v(D['ui']['country'])}",
+        f"URL:{DOMAIN}/",
+        "END:VCARD",
+    ]
+    return ("\r\n".join(lines) + "\r\n").encode("utf-8")
+
+
 def page_kontakt(lang):
     k, D = "kontakt", LANGS[lang]
     t, u = D["kontakt"], D["ui"]
@@ -728,6 +759,7 @@ def page_kontakt(lang):
             <li><span class="k">{esc(u['email'])}</span><a href="mailto:{c['email']}">{c['email']}</a></li>
             <li><span class="k">{esc(u['address'])}</span><address>{c['street']}<br>{c['city']}<br>{esc(u['country'])}</address></li>
           </ul>
+          <a class="btn btn--outline contact-info__save" href="{VCARD_FILE}" download="{VCARD_FILE}" type="text/vcard">{ICON_VCARD}<span>{esc(t['vcard'])}</span></a>
         </aside>
       </div>
     </section>"""
@@ -1086,6 +1118,10 @@ def main():
             todos = out.read_text(encoding="utf-8").count('<mark class="todo">')
             if todos:
                 missing.append((str(out.relative_to(ROOT)), todos))
+    for lang in CODES:
+        out = ROOT / url_path(lang, "kontakt") / VCARD_FILE
+        out.write_bytes(vcard(lang))
+        print("geschrieben:", out.relative_to(ROOT))
     write_sitemap()
     write_404()
     print("geschrieben: sitemap.xml, robots.txt")

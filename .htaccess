@@ -21,7 +21,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^ru(/|$) / [R=301,L]
 
   # Build-/Quelldateien nicht ausliefern
-  RewriteRule ^(build\.py|mapdata\.py|tools/|i18n/|README\.md|\.gitignore|\.claude/|__pycache__/) - [F,L]
+  RewriteRule ^(build\.py|mapdata\.py|tools/|i18n/|README\.md|\.gitignore|\.gitattributes|\.claude/|__pycache__/) - [F,L]
 </IfModule>
 
 # --- Sicherheits-Header ---
@@ -49,6 +49,8 @@ AddDefaultCharset UTF-8
   AddType application/manifest+json .webmanifest
   AddType font/woff2 .woff2
   AddType image/webp .webp
+  AddType text/vcard .vcf
+  AddCharset UTF-8 .vcf
 </IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On

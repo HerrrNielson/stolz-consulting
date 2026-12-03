@@ -174,6 +174,7 @@ DATA = dict(
         err="Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es später noch einmal oder schreiben Sie direkt an office@stolz-consulting.net.",
         mailto="Ihr E-Mail-Programm wurde mit Ihrer Nachricht geöffnet. Bitte senden Sie die E-Mail dort ab.",
         info="Kontaktinformationen", role="Unternehmensberatung", website="Website",
+        vcard="Kontakt speichern", vcard_job="Unternehmensberaterin",
     ),
     impressum=dict(
         eyebrow="Rechtliches", h1="Impressum", role="Unternehmensberatung",

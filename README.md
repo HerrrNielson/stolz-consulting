@@ -32,6 +32,7 @@ assets/css/style.css  Stylesheet (Tokens, Komponenten, Motion, Responsive)
 mapdata.py            Kartengeometrie (erzeugt von tools/make_map.py, nicht von Hand bearbeiten)
 tools/make_map.py     erzeugt mapdata.py aus Natural-Earth-Daten
 tools/make_icons.py   erzeugt Favicon und App-Icons (siehe „Favicon und Icons“)
+.gitattributes        hält die Zeilenenden der .vcf-Dateien
 favicon.ico           Favicon 16/32/48 (muss im Wurzelverzeichnis liegen)
 assets/css/map.css, assets/js/map.js   Weltkarte (nur auf der Referenzseite geladen)
 assets/js/main.js     Header, Menü, Sprachumschalter, Einblenden, Akkordeon-Anker, Logo-Laufband (Hover-Pause), Formular
@@ -125,6 +126,13 @@ auf allen Seiten inkl. 404. Neu erzeugen: `python tools/make_icons.py` (nur daf�
 danach `ICON_VERSION` in `build.py` und die `?v=` in `site.webmanifest` erhöhen (Browser-Cache). Suchmaschinen
 übernehmen ein neues Favicon erst beim nächsten Crawlen (kann Tage bis Wochen dauern).
 Die bisherige Live-Website verlinkt kein Favicon (Stand 3.12.2026).
+
+## Visitenkarte (vCard)
+
+Die Kontaktseite (nur sie) hat in allen Sprachen den Button „Kontakt speichern“. `vcard()` in `build.py` erzeugt je Sprache
+`sabine-stolz.vcf` neben der Kontaktseite (vCard 3.0, UTF-8, CRLF; ohne Foto) aus `CONTACT`; Funktion (`vcard_job`) und
+Land kommen aus `i18n/<sprache>.py`. Reiner Download-Link, funktioniert ohne JavaScript. `.htaccess` setzt den Typ
+`text/vcard`, `.gitattributes` hält die CRLF-Zeilenenden. Auf echten Geräten (iOS/Android) noch nicht getestet.
 
 ## Erweiterungspunkte
 
