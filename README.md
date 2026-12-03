@@ -232,6 +232,21 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
 `error_page 404 /404.html`, die Header aus `.htaccess`, Cache-Zeiten (HTML kurz, Schriften 1 Jahr, CSS/JS 1 Woche) und
 `contact.php` über PHP-FPM.
 
+### Cloudflare Workers (automatisch bei jedem Push auf `main`)
+
+Einmalig im Cloudflare-Dashboard: Workers & Pages → Worker `stolz-consulting` → Settings → Builds →
+Repository `HerrrNielson/stolz-consulting` verbinden, Branch `main`, und eintragen:
+
+- **Build command:** `python3 tools/dist.py` (baut alle Seiten, kopiert nur Auslieferbares nach `dist/`, schreibt `_headers`)
+- **Deploy command:** `npx wrangler deploy` (lädt `dist/` laut `wrangler.jsonc` hoch)
+
+Danach veröffentlicht jeder Push auf `main` die Seite; Pushes auf andere Branches erzeugen nur eine Vorschau-Version.
+Lokal testen: `python tools/dist.py` und `npx wrangler dev`.
+
+Unterschiede zu Apache: `.htaccess` und `contact.php` werden nicht ausgeführt. Die Header stehen in `tools/dist.py`
+(→ `dist/_headers`, `dist/_redirects` für `/ru/`); die Weiterleitung auf `https://www…` wird in Cloudflare eingerichtet (SSL/TLS → „Always Use HTTPS“,
+Rules → Redirect Rule „Redirect from root to WWW“). Das Kontaktformular fällt ohne PHP auf `mailto:` zurück.
+
 ## Qualitätssicherung (Paket 4)
 
 Geprüft: alle Seiten bei 320/375/768/1440 px auf horizontalen Überlauf und abgeschnittenen Text (keine Funde),
