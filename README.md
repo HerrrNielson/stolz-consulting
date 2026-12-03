@@ -240,7 +240,7 @@ Repository `HerrrNielson/stolz-consulting` verbinden, Branch `main`, und eintrag
 - **Build command:** `python3 tools/dist.py` (baut alle Seiten, kopiert nur Auslieferbares nach `dist/`, schreibt `_headers`)
 - **Deploy command:** `npx wrangler deploy` (lädt `dist/` laut `wrangler.jsonc` hoch)
 
-Danach veröffentlicht jeder Push auf `main` die Seite; Pushes auf andere Branches erzeugen nur eine Vorschau-Version.
+Danach veröffentlicht jeder Push auf `main` die Seite (Status als Check am Commit auf GitHub); Pushes auf andere Branches erzeugen nur eine Vorschau-Version.
 Lokal testen: `python tools/dist.py` und `npx wrangler dev` (Vorschau unter http://localhost:8787).
 
 Unterschiede zu Apache: `.htaccess` und `contact.php` werden nicht ausgeführt. Die Header stehen in `tools/dist.py`
