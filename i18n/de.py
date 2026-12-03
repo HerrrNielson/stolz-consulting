@@ -181,13 +181,14 @@ DATA = dict(
         k_phone="Telefon:", k_email="E-Mail:", k_web="Website:",
         k_owner="Unternehmer/in:", v_owner="Mag. Dr. Sabine Stolz, MSc (Einzelunternehmen)",
         # Pflichtangaben: (Bezeichnung, Wert[, Link]); Quellen siehe README
-        rows=[("Unternehmensgegenstand:", "Unternehmensberatung"),
+        rows=[("Unternehmensgegenstand:", "Unternehmensberatung einschließlich der Unternehmensorganisation"),
               ("Gewerbe:", "Unternehmensberatung einschließlich der Unternehmensorganisation"),
               ("Berufsbezeichnung:", "Unternehmensberaterin (verliehen in Österreich)"),
               ("Standort der Gewerbeberechtigung:", "Brünngraben 10, 8444 St. Andrä-Höch"),
               ("Kammer / Berufsverband:", "Wirtschaftskammer Steiermark, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)"),
               ("Gewerbebehörde:", "Bezirkshauptmannschaft Leibnitz"),
-              ("Anwendbare Rechtsvorschriften:", "Gewerbeordnung 1994 (GewO 1994), abrufbar unter www.ris.bka.gv.at", "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517")],
+              ("Anwendbare Rechtsvorschriften:", "Gewerbeordnung 1994 (GewO 1994), abrufbar unter www.ris.bka.gv.at", "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517"),
+              ("Gerichtsstand:", "Leibnitz")],
         sections=[
             ("Offenlegung gemäß Mediengesetz", ["Medieninhaberin und Herausgeberin: Mag. Dr. Sabine Stolz, MSc, Anschrift wie oben.",
                                                  "Grundlegende Richtung: Information über die Leistungen und Kompetenzen von Stolz Consulting."]),
