@@ -385,7 +385,7 @@
       if (tag === "textarea") { i.rows = 3; i.placeholder = T.msg_ph; i.maxLength = 5000; }
       if (auto) i.setAttribute("autocomplete", auto);
       if (req) { i.required = true; i.setAttribute("aria-required", "true"); }
-      i.maxLength = tag === "textarea" ? 5000 : 160;
+      i.maxLength = tag === "textarea" ? 5000 : name === "name" ? 120 : name === "phone" ? 60 : 160; /* wie contact.php */
       i.value = value;
       i.addEventListener("input", function () { c[name] = i.value; });
       f.appendChild(l); f.appendChild(i);

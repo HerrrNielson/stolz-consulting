@@ -45,7 +45,7 @@ DATA = dict(
         intro='Controlling, Finanzierung, Internationalisierung und ERP-nahe IT für kleine und mittlere Unternehmen – seit 2005.',
         text="Sie haben eine Vision des Erfolgs Ihrer Firma? Nur der Weg dahin ist noch offen? Dann besprechen wir ihn im Orientierungsgespräch.",
         btn_primary="Orientierungsgespräch anfragen", btn_secondary="Profil ansehen",
-        portrait_alt="Portrait von Mag. Dr. Sabine Stolz, MSc",
+        portrait_alt="Porträt von Mag. Dr. Sabine Stolz, MSc",
         badge_k="Seit 2005", badge_v="Beratung für KMU, Finanzen und IT",
         stats_label="Stolz Consulting in Zahlen",
         # (Wert, Startwert für Zähler, Beschriftung) – nur belegte Zahlen; {refs}/{svc} setzt build.py

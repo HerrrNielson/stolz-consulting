@@ -79,6 +79,8 @@ function field(string $key, int $max = 500): string {
     return mb_substr($v, 0, $max);
 }
 
+date_default_timezone_set('Europe/Vienna'); // Zeitstempel der Einwilligung in Ortszeit
+
 $rawLang = field('lang', 2);
 $lang    = array_key_exists($rawLang, MESSAGES) ? $rawLang : 'de';
 
