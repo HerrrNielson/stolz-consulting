@@ -49,17 +49,48 @@ const ANALYSE_TOPICS = [
     'training'      => 'Schulung und Training',
     'unklar'        => 'Noch unklar',
 ];
-const ANALYSE_PHASES = [
-    'plan'   => 'Plant noch',
-    'act'    => 'Konkreter Handlungsbedarf',
-    'second' => 'Sucht eine zweite Meinung',
-    'first'  => 'Wünscht eine erste Einordnung',
-    'info'   => 'Möchte sich zunächst informieren',
-    'prio'   => 'Möchte zuerst klären, was Vorrang hat',
+// Antworten der Folgefrage, wortgleich wie in i18n/analyse_de.py: Frage (Themen-ID bzw. "multi" ab zwei Themen) -> Antwort-ID
+const ANALYSE_ANSWERS = [
+    'controlling' => [
+        'plan' => 'Ich plane den Aufbau oder Umbau noch',
+        'act' => 'Es gibt konkreten Handlungsbedarf',
+        'second' => 'Ich suche eine zweite Meinung zu bestehenden Lösungen',
+    ],
+    'finanzierung' => [
+        'plan' => 'Ich plane noch und sondiere Möglichkeiten',
+        'act' => 'Es steht eine konkrete Entscheidung an',
+        'second' => 'Ich möchte ein bestehendes Angebot oder Konzept gegenprüfen',
+    ],
+    'international' => [
+        'plan' => 'Ich überlege noch, ob und wie',
+        'act' => 'Es gibt konkrete Pläne oder Handlungsbedarf',
+        'second' => 'Ich suche eine zweite Meinung zu bestehenden Plänen',
+    ],
+    'erp' => [
+        'plan' => 'Ich plane eine Einführung oder Änderung noch',
+        'act' => 'Es gibt konkreten Handlungsbedarf im laufenden Betrieb',
+        'second' => 'Ich suche eine zweite Meinung zu einer Lösung oder einem Angebot',
+    ],
+    'training' => [
+        'plan' => 'Ich plane noch und sammle Ideen',
+        'act' => 'Es gibt einen konkreten Bedarf oder Termin',
+        'assess' => 'Ich suche eine Einschätzung zu Inhalt und Format',
+    ],
+    'unklar' => [
+        'first' => 'Eine erste Einordnung meiner Situation',
+        'second' => 'Eine zweite Meinung',
+        'info' => 'Ich möchte mich zunächst informieren',
+    ],
+    'multi' => [
+        'plan' => 'Ich plane noch und sondiere Möglichkeiten',
+        'act' => 'Bei mindestens einem Thema gibt es konkreten Handlungsbedarf',
+        'second' => 'Ich suche eine zweite Meinung zu bestehenden Überlegungen oder Lösungen',
+        'prio' => 'Ich möchte zuerst klären, was Vorrang hat',
+    ],
 ];
 const ANALYSE_SIZES = [
     'micro' => 'Kleinstunternehmen',
-    'sme'   => 'KMU bis 50 Mitarbeitende',
+    'sme'   => 'KMU bis 249 Mitarbeitende',
     'large' => 'Größeres Unternehmen',
 ];
 
@@ -116,17 +147,18 @@ if ($name === '' || ($message === '' && !$analyse) || !$consent || !filter_var($
 }
 
 $topics = [];
+$ids    = [];
 if ($analyse) {
     foreach (explode(',', field('analyse_topics', 120)) as $id) {
         if (isset(ANALYSE_TOPICS[$id]) && !in_array(ANALYSE_TOPICS[$id], $topics, true)) {
             $topics[] = ANALYSE_TOPICS[$id];
+            $ids[]    = $id;
         }
     }
-    $phase = ANALYSE_PHASES[field('analyse_phase', 20)] ?? '-';
+    // Welche Folgefrage wurde gestellt? (wie followUp() in analyse.js)
+    $question = count($ids) > 1 ? 'multi' : ($ids[0] ?? '');
+    $phase = ANALYSE_ANSWERS[$question][field('analyse_phase', 20)] ?? '-';
     $size  = ANALYSE_SIZES[field('analyse_size', 20)] ?? '-';
-    if (count($topics) > 1 && field('analyse_phase', 20) === 'act') {
-        $phase .= ' (bei mindestens einem Thema)';
-    }
     $subject = 'Orientierungsgespräch (Orientierungs-Check)';
 }
 

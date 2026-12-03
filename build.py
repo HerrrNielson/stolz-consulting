@@ -45,6 +45,7 @@ CONTACT = {
 EXTRA_STYLES = ["css/analyse.css"]  # Orientierungs-Check (Popup)
 EXTRA_SCRIPTS = ["js/analyse.js"]
 EXTRA_BODY = ""                     # weiteres Markup vor </body>; das Popup-Markup erzeugt analyse_block()
+ICON_VERSION = "2"                  # Favicon/Touch-Icons (tools/make_icons.py): bei neuen Bildern erhöhen (Browser-Cache)
 
 
 # --------------------------------------------------------------------------
@@ -148,6 +149,19 @@ def rel(from_key, lang, to_key, to_lang=None):
 
 def asset(key, lang, path):
     return "../" * url_path(lang, key).count("/") + "assets/" + path
+
+
+def icon_links(base):
+    """Favicon-, Touch-Icon- und Manifest-Verweise; base = Pfad zum Wurzelverzeichnis."""
+    v = "?v=" + ICON_VERSION
+    img = base + "assets/img/"
+    return "\n  ".join([
+        f'<link rel="icon" href="{base}favicon.ico{v}" sizes="48x48">',
+        f'<link rel="icon" type="image/svg+xml" href="{img}favicon.svg{v}">',
+        f'<link rel="icon" type="image/png" sizes="48x48" href="{img}favicon-48.png{v}">',
+        f'<link rel="icon" type="image/png" sizes="96x96" href="{img}favicon-96.png{v}">',
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{img}apple-touch-icon.png{v}">',
+        f'<link rel="manifest" href="{base}site.webmanifest{v}">'])
 
 
 def em(text):
@@ -897,9 +911,7 @@ def layout(key, lang, body):
   <meta name="twitter:description" content="{d_}">
   <meta name="twitter:image" content="{DOMAIN}/assets/img/og-image.jpg">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/svg+xml" href="{a('img/favicon.svg')}">
-  <link rel="apple-touch-icon" href="{a('img/apple-touch-icon.png')}">
-  <link rel="manifest" href="{asset(key, lang, '')[:-len('assets/')]}site.webmanifest">
+  {icon_links(asset(key, lang, '')[:-len('assets/')])}
   {font_preloads(key, lang)}
   <link rel="stylesheet" href="{a('css/fonts.css')}">
   <link rel="stylesheet" href="{a('css/style.css')}">{extra_css}
@@ -1005,7 +1017,7 @@ def write_404():
   <title>404 – Stolz Consulting</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  {icon_links("/")}
   {pre}
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -1039,7 +1051,27 @@ def write_404():
     print("geschrieben: 404.html")
 
 
+def check_mail_texts():
+    """Orientierungs-Check: contact.php muss jede deutsche Antwort unter Frage und ID wortgleich kennen."""
+    php = (ROOT / "contact.php").read_text(encoding="utf-8")
+    table = php[php.index("const ANALYSE_ANSWERS"):php.index("const ANALYSE_SIZES")]
+    found = {g: dict(re.findall(r"'(\w+)'\s*=>\s*'((?:[^'\\]|\\.)*)'", body))
+             for g, body in re.findall(r"'(\w+)'\s*=>\s*\[(.*?)\]", table, re.S)}
+    t = LANGS["de"]["analyse"]
+    expected = {x["id"]: dict(x["opts"]) for x in t["topics"]}
+    expected["multi"] = dict(t["multi"]["opts"])
+    if found != expected:
+        raise SystemExit("contact.php (ANALYSE_ANSWERS) und i18n/analyse_de.py weichen voneinander ab.")
+    for code in CODES:  # jede Sprache: gleiche IDs, zu jeder Antwort eine Rückmeldung
+        a = LANGS[code]["analyse"]
+        ids = {x["id"]: [o[0] for o in x["opts"]] for x in a["topics"]}
+        ids["multi"] = [o[0] for o in a["multi"]["opts"]]
+        if ids != {g: list(v) for g, v in expected.items()} or any(i not in a["fb_kind"] for v in ids.values() for i in v):
+            raise SystemExit(f"Orientierungs-Check: Antwort-IDs oder fb_kind in analyse_{code}.py unvollständig.")
+
+
 def main():
+    check_mail_texts()
     missing = []
     for key, fn in PAGES.items():
         for lang in CODES:

@@ -130,7 +130,7 @@ DATA = dict(
         career=[("VAE AG", "Konzerncontrolling, Auslandsaufenthalte in Russland und im Baltikum", "", False),
                 ("AVL", "Spartencontrolling, Auslandsaufenthalte in Russland, China, USA und Frankreich", "", False),
                 ("ZAT", "Leitung Finanzen", "", False),
-                ("Ceram Catalysts", "Finanzprokurist, Financial Report Analyst Manager, Auslandsaufenthalte in Frankreich und Deutschland", "", False),
+                ("Ceram Catalysts", "Finanzprokuristin, Financial Report Analyst Manager, Auslandsaufenthalte in Frankreich und Deutschland", "", False),
                 ("Selbständige Unternehmensberaterin", "Beratung von KMU, Vortragstätigkeit an Fachhochschulen und Weiterbildungsakademien", "Seit 2005", True),
                 ("Lehrbeauftragte", "Zertifizierte Lehrbeauftragte in der Jugend- und Erwachsenenbildung; Lehraufträge an internationalen Bildungseinrichtungen in den Bereichen Finanzen, Bilanzierung, Steuerrecht und ERP-Software", "Seit 2018", True)],
         tags_k="Software und Systeme",

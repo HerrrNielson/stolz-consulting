@@ -31,6 +31,8 @@ assets/css/fonts.css  lokale @font-face-Regeln (Inter, Source Serif 4; latin, la
 assets/css/style.css  Stylesheet (Tokens, Komponenten, Motion, Responsive)
 mapdata.py            Kartengeometrie (erzeugt von tools/make_map.py, nicht von Hand bearbeiten)
 tools/make_map.py     erzeugt mapdata.py aus Natural-Earth-Daten
+tools/make_icons.py   erzeugt Favicon und App-Icons (siehe „Favicon und Icons“)
+favicon.ico           Favicon 16/32/48 (muss im Wurzelverzeichnis liegen)
 assets/css/map.css, assets/js/map.js   Weltkarte (nur auf der Referenzseite geladen)
 assets/js/main.js     Header, Menü, Sprachumschalter, Einblenden, Akkordeon-Anker, Logo-Laufband (Hover-Pause), Formular
 assets/fonts/         WOFF2-Schriften (selbst gehostet, DSGVO-freundlich)
@@ -114,6 +116,16 @@ gestrichelte Bögen vom Sitz). Darunter eine Legende/Liste (auch für Screenread
 - Referenzlogos mit viel Weißraum (voestalpine, Frauenthal, Security KAG) sind in `assets/img/referenzen/` beschnitten.
 - Geprüft mit Edge (headless, Handy-Emulation) bei 320/375/390/430 px, nicht auf echten Geräten und nicht in Safari.
 
+## Favicon und Icons
+
+Weißes „S“ (Source Serif 4, 600; als Pfad, keine Schrift-Abhängigkeit) auf rundem Gold `#8f6934`. Dateien: `favicon.ico`
+(16/32/48), `assets/img/favicon.svg`, `favicon-48.png`, `favicon-96.png`, `icon-192.png`, `icon-512.png`,
+`apple-touch-icon.png` (180, deckendes Quadrat, iOS rundet selbst ab). Die Links setzt `icon_links()` in `build.py`
+auf allen Seiten inkl. 404. Neu erzeugen: `python tools/make_icons.py` (nur dafür nötig: `fonttools`, `brotli`, `Pillow`);
+danach `ICON_VERSION` in `build.py` und die `?v=` in `site.webmanifest` erhöhen (Browser-Cache). Suchmaschinen
+übernehmen ein neues Favicon erst beim nächsten Crawlen (kann Tage bis Wochen dauern).
+Die bisherige Live-Website verlinkt kein Favicon (Stand 3.12.2026).
+
 ## Erweiterungspunkte
 
 - Weitere Skripte/Styles/Markup für alle Seiten: `EXTRA_SCRIPTS`, `EXTRA_STYLES`, `EXTRA_BODY` in `build.py`.
@@ -127,8 +139,8 @@ Telefon/Nachricht, Datenschutz-Checkbox) → Erfolgs- bzw. Fehleransicht. Ziel i
 
 - **Folgefrage:** bei genau einem Thema die Frage aus `topics[]`, ab zwei Themen die übergreifende aus `multi` (mit
   `fb_intro_multi`); „Noch unklar“ hat eigene Frage und Rückmeldung. Ändert sich die Themenauswahl, wird die
-  frühere Antwort verworfen. Antwort-IDs (`plan/act/second/first/info/prio`) müssen in `fb_kind` und in
-  `ANALYSE_PHASES` (`contact.php`) vorkommen.
+  frühere Antwort verworfen. Antwort-IDs (`plan/act/second/assess/first/info/prio`) müssen in `fb_kind` und in
+  `ANALYSE_ANSWERS` (`contact.php`) vorkommen.
 - **Dateien:** `assets/js/analyse.js`, `assets/css/analyse.css`, Texte in `i18n/analyse_<de|en|fr>.py`
   (von `build.py` als JSON `#analyse-data` je Seite eingebettet – im JS stehen keine Texte), `analyse_block()` in `build.py`,
   Handler `contact.php` (`source=analyse`).
@@ -145,9 +157,10 @@ Telefon/Nachricht, Datenschutz-Checkbox) → Erfolgs- bzw. Fehleransicht. Ziel i
   Auswahl über echte Checkboxen/Radios, `prefers-reduced-motion`, ab 600 px Breite zentriert, darunter Bottom-Sheet (getestet bis 320 px).
 - **Datenschutz:** keine Tracker, keine Cookies, keine externen Dienste. Antworten liegen nur im Arbeitsspeicher und gehen
   erst beim Absenden an `contact.php`. Die Datenschutzseite hat in allen Sprachen einen Abschnitt dazu (rechtlich zu prüfen).
-- **Mail:** `contact.php` übersetzt die IDs über Whitelists (`ANALYSE_TOPICS/PHASES/SIZES`) in einen übersichtlichen Block
-  „Orientierungs-Check“; bei `source=analyse` ist die Nachricht optional. Neue Themen: in `analyse_<sprache>.py` (alle 3) und
-  in der Whitelist ergänzen.
+- **Mail:** `contact.php` übersetzt die IDs über Whitelists (`ANALYSE_TOPICS/ANSWERS/SIZES`) in einen übersichtlichen Block
+  „Orientierungs-Check“. „Situation“ ist die gewählte Antwort wortgleich auf Deutsch, passend zur gestellten Frage (auch bei
+  EN/FR-Anfragen). `python build.py` bricht ab, wenn `ANALYSE_ANSWERS` und `analyse_de.py` abweichen. Bei `source=analyse` ist
+  die Nachricht optional. Neue Themen: in `analyse_<sprache>.py` (alle 3) und in den Whitelists ergänzen.
 - **Ungeprüft:** echter Mailversand und `php -l` (PHP lokal nicht installiert); FR-Texte brauchen Muttersprachler/innen-Prüfung.
 
 ## Kontaktformular

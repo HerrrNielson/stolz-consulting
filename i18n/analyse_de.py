@@ -3,8 +3,9 @@
 
 build.py bettet diese Daten als JSON in jede Seite ein; im JS stehen keine Texte.
 Genau ein Thema: Frage/Antworten aus topics[]; ab zwei Themen aus multi (neutral formulieren).
-opts: (id, Beschriftung) – ids plan/act/second/first/info/prio steuern die Rückmeldung (fb_kind)
-und werden von contact.php in eine Klartext-Zeile für die Mail übersetzt (Whitelist).
+opts: (id, Beschriftung) – ids plan/act/second/assess/first/info/prio steuern die Rückmeldung (fb_kind).
+Für die Mail übernimmt contact.php je Frage und id die deutsche Beschriftung wortgleich (ANALYSE_ANSWERS,
+Whitelist) – bei Textänderungen dort mitziehen; build.py bricht bei Abweichungen ab.
 Platzhalter: {n}/{m} Schritt ({n} in fb_intro_multi = Anzahl), {topic} Thema, {a}…{/a} Link, {email} Adresse.
 """
 
@@ -33,7 +34,7 @@ ANALYSE = dict(
            "Ich plane eine Einführung oder Änderung noch", "Es gibt konkreten Handlungsbedarf im laufenden Betrieb", "Ich suche eine zweite Meinung zu einer Lösung oder einem Angebot",
            "Bei ERP und IT-Prozessen geht es darum, betriebswirtschaftliche Anforderungen und praxistaugliche Lösungen zusammenzubringen."),
         dict(id="training", label="Schulung und Training", q="Wie weit ist Ihr Schulungsvorhaben?",
-             opts=[("plan", "Ich plane noch und sammle Ideen"), ("act", "Es gibt einen konkreten Bedarf oder Termin"), ("first", "Ich suche eine Einschätzung zu Inhalt und Format")],
+             opts=[("plan", "Ich plane noch und sammle Ideen"), ("act", "Es gibt einen konkreten Bedarf oder Termin"), ("assess", "Ich suche eine Einschätzung zu Inhalt und Format")],
              sentence="Bei Schulung und Training lässt sich im Gespräch klären, welche Inhalte und welches Format für Ihr Team sinnvoll sind."),
         dict(id="unklar", label="Noch unklar", q="Was würde Ihnen jetzt am meisten helfen?",
              opts=[("first", "Eine erste Einordnung meiner Situation"), ("second", "Eine zweite Meinung"), ("info", "Ich möchte mich zunächst informieren")],
@@ -43,7 +44,7 @@ ANALYSE = dict(
                opts=[("plan", "Ich plane noch und sondiere Möglichkeiten"), ("act", "Bei mindestens einem Thema gibt es konkreten Handlungsbedarf"),
                      ("second", "Ich suche eine zweite Meinung zu bestehenden Überlegungen oder Lösungen"), ("prio", "Ich möchte zuerst klären, was Vorrang hat")]),
     size_q="Wie groß ist Ihr Unternehmen?", size_opt="(optional)",
-    sizes=[("micro", "Kleinst|unternehmen"), ("sme", "KMU bis 50 Mitarbeitende"), ("large", "Größeres Unternehmen")],
+    sizes=[("micro", "Kleinst|unternehmen"), ("sme", "KMU bis 249 Mitarbeitende"), ("large", "Größeres Unternehmen")],
     s3_q="Eine erste Einordnung", fb_intro="Ihr Thema – {topic} – lässt sich in einem Gespräch gut einordnen.",
     fb_intro_multi="Sie haben {n} Themen gewählt. In einem Gespräch lassen sie sich gemeinsam einordnen.",
     fb_kind=dict(
@@ -51,6 +52,7 @@ ANALYSE = dict(
         act="Bei konkretem Handlungsbedarf geht es im Gespräch zunächst darum, die Lage zu klären und mögliche nächste Schritte zu ordnen.",
         second="Eine zweite Meinung kann helfen, bestehende Überlegungen oder Angebote einzuordnen – sachlich und ohne Vorfestlegung.",
         first="Eine erste Einordnung ist ein guter Anfang, ohne dass Sie sich schon festlegen müssen.",
+        assess="Eine Einschätzung zu Inhalt und Format ist ein guter Anfang, ohne dass Sie sich schon festlegen müssen.",
         info="Sie können sich zunächst informieren – auch dafür ist ein Gespräch geeignet, ganz ohne Verpflichtung.",
         prio="Bei mehreren Themen kann es im Gespräch zunächst darum gehen, sie zu ordnen und eine sinnvolle Reihenfolge zu überlegen."),
     fb_close="Ein Orientierungsgespräch ist unverbindlich. Gemeinsam klären wir, ob und wie ich Sie sinnvoll unterstützen kann.",
