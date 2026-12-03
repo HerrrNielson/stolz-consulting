@@ -439,7 +439,7 @@ mark.todo { padding: 1px 6px; font-weight: 600; color: #5a1f19; background: #ffe
   .btn--primary::before, .analyse-fab::before { display: none; }
   .btn:hover svg { transform: none; }
   .marquee__viewport { overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .marquee__track { animation: none; flex-wrap: wrap; justify-content: center; min-width: 0; }
+  .marquee__track { animation: none; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; min-width: 0; }
   .marquee__track[aria-hidden="true"] { display: none; }
 }
 

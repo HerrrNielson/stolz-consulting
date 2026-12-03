@@ -165,6 +165,16 @@ def fr_typo(html):
     return html.replace("« ", "« ")
 
 
+ABBR_NB = ("z. B.", "u. v. m.", "p. ex.")
+
+
+def nb_abbr(html):
+    """Abkürzungen mit Leerzeichen (z. B., u. v. m., p. ex.) nicht über zwei Zeilen trennen."""
+    for a in ABBR_NB:
+        html = html.replace(a, a.replace(" ", " "))
+    return html
+
+
 _dim_cache = {}
 
 
@@ -625,7 +635,7 @@ def page_referenzen(lang):
 
     <section class="section section--flush">
       <div class="container">
-        <p class="eyebrow reveal">{esc(t['focus_h'])}</p>
+        <h2 class="eyebrow reveal">{esc(t['focus_h'])}</h2>
         <ul class="focus" data-stagger>{cards}</ul>
       </div>
     </section>
@@ -951,6 +961,7 @@ def layout(key, lang, body):
 </body>
 </html>
 """
+    html = nb_abbr(html)
     return fr_typo(html) if lang == "fr" else html
 
 
