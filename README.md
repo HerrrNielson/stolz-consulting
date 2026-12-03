@@ -241,7 +241,7 @@ Repository `HerrrNielson/stolz-consulting` verbinden, Branch `main`, und eintrag
 - **Deploy command:** `npx wrangler deploy` (lädt `dist/` laut `wrangler.jsonc` hoch)
 
 Danach veröffentlicht jeder Push auf `main` die Seite; Pushes auf andere Branches erzeugen nur eine Vorschau-Version.
-Lokal testen: `python tools/dist.py` und `npx wrangler dev`.
+Lokal testen: `python tools/dist.py` und `npx wrangler dev` (Vorschau unter http://localhost:8787).
 
 Unterschiede zu Apache: `.htaccess` und `contact.php` werden nicht ausgeführt. Die Header stehen in `tools/dist.py`
 (→ `dist/_headers`, `dist/_redirects` für `/ru/`); die Weiterleitung auf `https://www…` wird in Cloudflare eingerichtet (SSL/TLS → „Always Use HTTPS“,
