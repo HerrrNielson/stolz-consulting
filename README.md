@@ -221,6 +221,13 @@ Designsystem „Weiß · Beige · Gold“ (Farbwelt der ursprünglichen Website;
 - Barrierefreiheit: Skip-Link, Landmarks, sichtbare Fokus-Stile, Pfeiltasten im Sprachumschalter, Menü mit Fokusfalle und Esc,
   Logo-Laufband pausiert bei Hover und steht bei `prefers-reduced-motion` still (Logos in Originalfarbe), Akkordeons nativ per Tastatur bedienbar.
 
+## Referenz-Logos freischalten
+
+Kundenlogos sind marken- und urheberrechtlich geschützt. Darum zeigt die Seite (Laufband auf der Startseite und
+Raster auf der Referenzseite) standardmäßig **nur den Firmennamen als Text**. Ein Logo erscheint erst, wenn der Name
+in `build.py` in `LOGO_FREIGABE` steht, genau so geschrieben wie in `REFERENCES` (z. B. `"voestalpine AG"`).
+Vorher die schriftliche Zustimmung des Kunden einholen (E-Mail genügt) und aufbewahren. Danach `python build.py`.
+
 ## Veröffentlichen
 
 **Voraussetzungen:** Webspace mit PHP (für `contact.php` und `mail()`), HTTPS-Zertifikat, Apache mit

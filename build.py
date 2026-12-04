@@ -117,6 +117,13 @@ REF_GROUP_OF = {
 }
 REF_GROUP_ORDER = ["bildung", "dienst", "weitere"]
 
+# Logo-Freigabe: Ein Logo wird nur gezeigt, wenn der Name hier steht (schriftliche Zustimmung des Kunden
+# liegt vor). Alle anderen erscheinen nur als Firmenname in Textform. Freischalten = Namen genau wie in
+# REFERENCES eintragen, z. B. "voestalpine AG", dann neu bauen. Zustimmungen (E-Mail) aufbewahren.
+LOGO_FREIGABE = {
+    # "voestalpine AG",
+}
+
 # TODO(Inhalt): Fallbeispiele und Kundenstimmen – Struktur ist vorbereitet, aber absichtlich LEER.
 # Es gibt derzeit keine freigegebenen Inhalte; solange die Listen leer sind, wird auf der Live-Seite
 # nichts ausgegeben (kein Fake-Content). Befüllen nur mit echten, von den Kund/innen freigegebenen Inhalten:
@@ -238,7 +245,7 @@ def logo_img(key, lang, name, file, alt=True, lazy=True):
 def logo_grid(key, lang, items):
     out = []
     for name, file in items:
-        if file:
+        if file and name in LOGO_FREIGABE:
             out.append(f'<li class="reveal">{logo_img(key, lang, name, file, alt=False)}<span class="logo-name">{esc(name)}</span></li>')
         else:
             out.append(f'<li class="reveal"><span class="logo-text">{esc(name)}</span></li>')
@@ -246,9 +253,13 @@ def logo_grid(key, lang, items):
 
 
 def marquee(key, lang, label):
-    items = [r for r in REFERENCES if r[1]]
-    first = "".join(f"<li>{logo_img(key, lang, n, f)}</li>" for n, f in items)
-    second = "".join(f'<li>{logo_img(key, lang, n, f, alt=False)}</li>' for n, f in items)
+    """Laufband: Logo nur bei Freigabe (LOGO_FREIGABE), sonst der Name als Text."""
+    def item(n, f, alt):
+        if f and n in LOGO_FREIGABE:
+            return f"<li>{logo_img(key, lang, n, f, alt=alt)}</li>"
+        return f'<li><span class="marquee__name">{esc(n)}</span></li>'
+    first = "".join(item(n, f, True) for n, f in REFERENCES)
+    second = "".join(item(n, f, False) for n, f in REFERENCES)
     return (f'<div class="marquee" data-marquee>'
             f'<div class="marquee__viewport">'
             f'<ul class="marquee__track" aria-label="{esc(label)}">{first}</ul>'
